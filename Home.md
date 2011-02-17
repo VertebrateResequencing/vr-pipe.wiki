@@ -1,1 +1,11 @@
-Welcome to the vr-pipe wiki!
+VRPipe is a proposed new pipeline system in the early analysis and design stages.
+
+# Inception
+* [[Vision]]
+* [[Use Cases]]
+* [[Supplementary Specification]]
+* [[Iteration Plan]]
+* [[Glossary]]
+
+# Elaboration
+TBA
