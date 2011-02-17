@@ -1,0 +1,1 @@
+This document explains key terminology.
