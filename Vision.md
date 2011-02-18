@@ -77,6 +77,12 @@ TBA
 
 ## User-Level Goals
 
+The users (and external systems) need a system to fulfill these goals:
+
+* Researcher: monitor status of their pipeline(s), start & stop their pipeline(s), define custom pipelines, reuse existing or recommended pipelines, discover exactly what a pipeline will or did do, force a pipeline to restart, resolve errors that can't be recovered automatically, alter pipeline parameters for certain subsets of the input data after the pipeline has started
+* Developer: test pipelines locally (on a single CPU), extend and implement new pipelines
+* Manager: monitor status of all pipelines, start & stop all pipelines, change priority of certain pipelines
+
 # Product Overview
 
 ## Product Perspective
