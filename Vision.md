@@ -93,7 +93,8 @@ VRPipe will usually be run on the login node(s) of large computing clusters (far
 
 ## Summary of Benefits
 
-sdf
+* The system will provide the core functionality expected of a pipeline system, including the running of a chain of software tools on a definable dataset on a computing cluster and tracking those jobs. Benefit: automated analysis of large datasets with many tools.
+* Automatic detection of failures, intelligently retrying failed actions a number of times in a number of different ways, before notifying users of non-recoverable errors. Benefit: analyses 
 
 # Summary of System Features
 
