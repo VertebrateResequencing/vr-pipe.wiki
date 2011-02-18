@@ -57,7 +57,23 @@ Managers want to be able to define ongoing analysis projects and automate the st
 
 Past extensive experience running pipelines for the 1000 Genomes Project and the Mouse Genomes Project has led to identification of the following key goals and problems:
 
+### Fast, robust analysis of large datasets
 
+Priority: High
+
+Problems & Concerns:
+
+* Reduced efficiency as data quantity increases.
+* Increased likelihood of subtle/silent data corruption with massive files.
+* Lack of up-to-date and accurate information about the state of pipelines and lack of estimates of time to completion.
+* Pipelines hitting a non-recoverable error and wasting days if no user is notified of or otherwise notices the problem.
+* No knowledge of where results are stored, or exactly how they were generated.
+
+Current Solutions: Existing pipeline systems provide core functionality, and particular systems may address some of the above problems and concerns, but no single system addresses all of them.
+
+### Other key goals?
+
+TBA
 
 ## User-Level Goals
 
