@@ -65,7 +65,9 @@ Past extensive experience running pipelines for the 1000 Genomes Project and the
 
 ## Product Perspective
 
-sdf
+VRPipe will usually be run on the login node(s) of large computing clusters (farms). It expects each compute node to have access to a centralised file system. It will provide services to users, and collaborate with other systems, as indicated in Figure Vision-1.
+
+[[Vision-1.png|frame|alt=Figure Vision-1. VRPipe context diagram]]
 
 ## Summary of Benefits
 
