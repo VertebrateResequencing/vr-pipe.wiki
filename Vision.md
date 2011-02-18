@@ -17,6 +17,7 @@ This system is primarily aimed at the bioinformatic community, specifically thos
 * Virtual machine setup that can be used on Amazon Cloud. Has a 1TB data storage limit for user uploads; no way of manually adding more data. Max of 20 nodes?
 * Error handling and status reporting limited.
 * Written in Python, not designed for programmatic extension at all levels.
+
 ### [[eHive|http://www.ensembl.org/info/docs/eHive/index.html]]
 * Potentially highly scalable system of workers (though not necessarily resulting in the most efficient usage of compute resources). This core strength of not being limited by a single process would be duplicated in VRPipe.
 * Command-line only.
