@@ -55,7 +55,9 @@ Managers want to be able to define ongoing analysis projects and automate the st
 
 ## Key High-Level Goals and Problems of the Stakeholders
 
-sdf
+Past extensive experience running pipelines for the 1000 Genomes Project and the Mouse Genomes Project has led to identification of the following key goals and problems:
+
+
 
 ## User-Level Goals
 
