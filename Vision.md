@@ -101,7 +101,14 @@ VRPipe will usually be run on the login node(s) of large computing clusters (far
 
 # Summary of System Features
 
-sdf
+* fine-grained pipeline setup
+* run pipeline
+* fine-grained pipeline status monitoring
+* pipeline administration (restart, kill, pause, re-prioritise)
+* storage of analysis results in database
+* internal job tracking, coping with third-party distributed resource management system failures
+* internal file tracking, coping with third-party file-system issues
+* easily extendible and reusable code
 
 # Other Requirements and Constraints
 
