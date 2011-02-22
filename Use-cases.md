@@ -9,7 +9,7 @@ This document describes the functional requirements.
 
 ## Stakeholders and Interests
 
-* Developer: Wants an easy way to install the system and to test if installation was successful. Wants the system to be compatible with his hardware/software, or at least needs to be able to easily make it compatible. Wants to be able to define site-wide configuration options such as the database name and password, to save time in redefining options these options that don't change every time a new pipeline is set up.
+* Developer: Wants an easy way to install the system and to test if installation was successful. Wants the system to be compatible with his hardware/software, or at least needs to be able to easily make it compatible. Wants to be able to define site-wide configuration options such as the database name and password, to save time in redefining these options (that don't change) every time a new pipeline is set up.
 * System Administrator: Does not want to do a system-wide installation, or allow root access. Does not want passwords stored insecurely.
 
 ## Main Success Scenario
