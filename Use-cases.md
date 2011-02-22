@@ -1,6 +1,36 @@
-This document describe the functional requirements in casual format.
+This document describes the functional requirements.
 
-# Run Pipeline
+# Use Case UC1: Install VRPipe
+
+* Scope: VRPipe
+* Level: user goal
+* Primary Actor: Developer
+* Success Guarantee: VRPipe system is usable on the compute cluster. Site-wide configuration parameters can be recalled automatically or manually when needed, and are returned as they were defined.
+
+## Stakeholders and Interests
+
+* Developer: Wants an easy way to install the system and to test if installation was successful. Wants the system to be compatible with his hardware/software, or at least needs to be able to easily make it compatible. Wants to be able to define site-wide configuration options such as the database name and password, to save time in redefining options these options that don't change every time a new pipeline is set up.
+* System Administrator: Does not want to do a system-wide installation, or allow root access. Does not want passwords stored insecurely.
+
+## Main Success Scenario
+
+1. Developer acquires the VRPipe code
+2. Developer runs the installation script
+3. System prompts for a site-wide configuration option
+4. Developer provides the configuration option
+
+_3-4 repeated until all options provided._
+
+5. System runs a test suit
+6. System confirms the tests were successful
+7. System proceeds with installation
+8. System provides summary of actions and confirmation of installation success
+
+## Alternative Flows
+
+* foo
+
+# Use Case UC2: Run Pipeline
 
 ## Main Success Scenario
 
