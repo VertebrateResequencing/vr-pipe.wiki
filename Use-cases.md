@@ -5,7 +5,7 @@ This document describes the functional requirements.
 * Scope: VRPipe
 * Level: user goal
 * Primary Actor: Developer
-* Success Guarantee: VRPipe system is usable on the compute cluster. Site-wide configuration parameters can be recalled automatically or manually when needed, and are returned as they were defined.
+* Success Guarantee: VRPipe system is usable on the compute cluster. Site-wide configuration parameters can be recalled automatically or manually when needed, and are returned as they were defined. Passwords are not visible to those without privileges.
 
 ## Stakeholders and Interests
 
@@ -28,7 +28,9 @@ _3-4 repeated until all options provided._
 
 ## Alternative Flows
 
-* foo
+2a. System detects missing external dependencies:
+
+
 
 # Use Case UC2: Run Pipeline
 
