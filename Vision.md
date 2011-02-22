@@ -111,6 +111,7 @@ VRPipe will usually be run on the login node(s) of large computing clusters (far
 * easily extendible and reusable code
 * database and resource management system independence
 * intelligent automatic error recovery
+* secure password storage
 
 # Other Requirements and Constraints
 
