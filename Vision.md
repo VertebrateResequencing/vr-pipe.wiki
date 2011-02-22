@@ -109,6 +109,8 @@ VRPipe will usually be run on the login node(s) of large computing clusters (far
 * internal job tracking, coping with third-party distributed resource management system failures
 * internal file tracking, coping with third-party file-system issues
 * easily extendible and reusable code
+* database and resource management system independence
+* intelligent automatic error recovery
 
 # Other Requirements and Constraints
 
