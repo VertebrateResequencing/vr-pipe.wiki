@@ -14,23 +14,37 @@ This document describes the functional requirements.
 
 ## Main Success Scenario
 
-1. Developer acquires the VRPipe code
-2. Developer runs the installation script
-3. System prompts for a site-wide configuration option
-4. Developer provides the configuration option
+1. Developer acquires the VRPipe code.
+2. Developer runs the installation script.
+3. System prompts for a site-wide configuration option.
+4. Developer provides the configuration option.
+5. System stores the option on disc for later installation.
 
-_3-4 repeated until all options provided._
+_3-5 repeated until all options provided._
 
-5. System runs a test suit
-6. System confirms the tests were successful
-7. System proceeds with installation
-8. System provides summary of actions and confirmation of installation success
+6. System runs a test suit.
+7. System confirms the tests were successful.
+8. System proceeds with installation.
+9. System provides summary of actions and confirmation of installation success.
 
 ## Alternative Flows
 
-2a. System detects missing external dependencies:
+    2a. System detects missing external dependencies:
+        1. System offers to install missing dependencies.
+        2. Developer allows this.
+        3. Dependencies are installed.
+            2a. Developer does not allow this:
+                1. System exits in failure.
 
+    4a. System detects an invalid supplied option:
+        1. System explains what options are allowed and repeats 3. for the same option.
 
+    6a. One or more tests failed:
+        1. System shows which tests failed and exits in failure.
+
+    8a. Installation fails for any reason:
+        1. If known, system reports why installation failed, eg. no permission to write files.
+        2. System exits in failure.
 
 # Use Case UC2: Run Pipeline
 
