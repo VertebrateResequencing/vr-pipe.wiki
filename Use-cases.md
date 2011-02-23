@@ -34,6 +34,17 @@ This document describes the functional requirements.
             2a. Developer does not allow this:
                 1. System exits in failure.
 
+    3a. These options include:
+        1. What distributed resource management systems (DRM) are available?
+        2. Which DRM should be used by default?
+        3. Which queues in the DRM should be used in order of preference?
+        4. What are the limits (memory, time, disc space) for each queue?
+        5. What should be the default root directory in which STDOUT and STDERR files will be stored?
+        6. What is the global maximum number of jobs to be scheduled per-user across all queues?
+        7. Which database systems are available?
+        8. Which database should be used by default?
+        9. What credentials are needed to read and write to the database?
+
     4a. System detects an invalid supplied option:
         1. System explains what options are allowed and repeats 3. for the same option.
 
