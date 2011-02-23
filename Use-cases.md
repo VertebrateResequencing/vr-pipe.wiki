@@ -16,10 +16,12 @@ This document describes the functional requirements.
 
     1. Developer acquires the VRPipe code.
     2. Developer runs the installation script.
+
     3. System prompts for a site-wide configuration option.
     4. Developer provides the configuration option.
     5. System stores the option on disc for later installation.
     3-5 repeated until all options provided.
+
     6. System runs a test suit.
     7. System confirms the tests were successful.
     8. System proceeds with installation.
@@ -57,6 +59,16 @@ This document describes the functional requirements.
 
 # Use Case UC2: Run Pipeline
 
+* Scope: VRPipe
+* Level: user goal
+* Primary Actor: Researcher
+* Success Guarantee: .
+
+## Stakeholders and Interests
+
+* Developer: 
+* System Administrator: 
+
 ## Main Success Scenario
 
 A user has some data accessible to the nodes of a computing cluster and wishes to analyse it by running a series of analysis tools over it. The user uses the VRPipe system to choose or create a new pipeline, configured as appropriate for the data. The system then automatically runs the pipeline in the background. As it runs the user has the option of monitoring its progress and getting an estimated time of completion. The system sends the user a notice when the pipeline completes. Optionally, the user can query the system about what the pipeline did and where the results are. 
@@ -69,4 +81,4 @@ If one of the steps of the pipeline encounters a non-recoverable error, the user
 
 If the system detects that steps of the pipeline are not getting scheduled for execution on the compute cluster for a long time, the user is notified.
 
-If the system detects that steps of the pipeline are not actively running when they should be, the system will check to see if they have been deliberately suspended in the third-party distributed resource management system (DRM). If they were and remain so for a long time, or if the DRM cannot be accessed for a long time, the user is notified. If they were not deliberately suspended, or if the user was notified in the previous case and chooses to trigger this behaviour, the system will kill the processes associated with the problematic step(s) and retry them automatically.
+If the system detects that steps of the pipeline are not actively running when they should be, the system will check to see if they have been deliberately suspended in the third-party DRM. If they were and remain so for a long time, or if the DRM cannot be accessed for a long time, the user is notified. If they were not deliberately suspended, or if the user was notified in the previous case and chooses to trigger this behaviour, the system will kill the processes associated with the problematic step(s) and retry them automatically.
