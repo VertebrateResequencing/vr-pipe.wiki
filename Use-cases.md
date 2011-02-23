@@ -14,18 +14,18 @@ This document describes the functional requirements.
 
 ## Main Success Scenario
 
-1. Developer acquires the VRPipe code.
-2. Developer runs the installation script.
-3. System prompts for a site-wide configuration option.
-4. Developer provides the configuration option.
-5. System stores the option on disc for later installation.
+    1. Developer acquires the VRPipe code.
+    2. Developer runs the installation script.
+    3. System prompts for a site-wide configuration option.
+    4. Developer provides the configuration option.
+    5. System stores the option on disc for later installation.
 
-_3-5 repeated until all options provided._
+    _3-5 repeated until all options provided._
 
-6. System runs a test suit.
-7. System confirms the tests were successful.
-8. System proceeds with installation.
-9. System provides summary of actions and confirmation of installation success.
+    6. System runs a test suit.
+    7. System confirms the tests were successful.
+    8. System proceeds with installation.
+    9. System provides summary of actions and confirmation of installation success.
 
 ## Alternative Flows
 
