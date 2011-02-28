@@ -83,7 +83,8 @@ This document describes the functional requirements.
     2. System asks for a definition of the input data.
     3. Researcher provides details.
 
-    4. System presents a choice of pre-defined whole pipelines and individual actions that are compatible with the type of input or previous selection, and also options to custom define a new action, or to finish selection.
+    4. System presents a choice of pre-defined whole pipelines and individual actions that are compatible with the type
+       of input or previous selection, and also options to custom define a new action, or to finish selection.
     5. Researcher makes a selection.
     6. System records the selection, appending it to the new pipeline being created.
     4-6 repeated until Researcher chooses to finish selection.
@@ -98,7 +99,13 @@ This document describes the functional requirements.
 ## Alternate Scenarios
 
     * At any time, any authorised user can request to see the status of the system:
-        1. 
+        1. User accesses one of the VRPipe interfaces for monitoring pipelines.
+        2. System presents a summary of all running and recently completed pipelines.
+            * User supplies a pipeline name parameter or selects one of the listed pipelines:
+                1. System presents more detailed information on the state of that single pipeline, including the time it
+                   was started, the estimated time to (or actual time of) completion, overall "health" (number of
+                   successful commands compared to failed ones), and details of any current problems.
+                2. System presents an interface to optionally further drill down into the finer details.
 
 If the system detects an error that might be resolvable through repetition, perhaps with parameter changes that will not affect the result, it will automatically attempt to recover from the error without bothering the user.
 
