@@ -93,7 +93,7 @@ This document describes the functional requirements.
     9. System asks for a user-friendly name for the pipeline.
     10. User supplies a name.
     11. System finalises and enables the new pipeline, then terminates the interface for pipeline initialisation.
-    12. In the background, the System begins executing steps of the pipeline.
+    12. In the background, the System begins executing steps of the pipeline by submitting jobs to the DRM.
     13. System emails Researcher when the pipeline completes. 
 
 ## Alternate Scenarios
@@ -104,12 +104,12 @@ This document describes the functional requirements.
             * User supplies a pipeline name parameter or selects one of the listed pipelines:
                 1. System presents more detailed information on the state of that single pipeline, including the time it
                    was started, the estimated time to (or actual time of) completion, overall "health" (number of
-                   successful commands compared to failed ones), and details of any current problems.
-                2. System presents an interface to optionally further drill down into the finer details.
+                   successful commands compared to failed ones), and details of any current problems. The interface
+                   allows the User to optionally further drill down into the finer details.
 
-    * At any time, any authorised user can request to see the details of a particular pipeline:
+    * At any time, any authorised user can request to see the set-up details of a particular pipeline:
         1. User accesses one of the VRPipe interfaces for viewing pipelines.
-        2. System presents a summary of what actions the pipeline consisted of, with an optional drill-down to see the
+        2. System presents a summary of what actions the pipeline consists of, with an optional drill-down to see the
            individual command lines that were/will be run. It also describes the input and output data (type, location,
            size).
             2a. If the pipeline has completed, User has the option of verifying the result files have not lost
@@ -120,6 +120,28 @@ This document describes the functional requirements.
                         1. System offers to roll-back the pipeline as little as possible in order to recreate the bad
                            result files.
 
+    12a. System detects a job hasn't been scheduled by the DRM for a long time:
+        1. System queries state of the DRM.
+        2. When state is OK, another attempt at scheduling (submitting) the job is made.
+            1a. The DRM cannot be reached for a long time:
+                1. System sends an email warning to affected users.
+                2. System keeps trying (1), but will not email again for this event.
+            1b. DRM reports that queues are closed:
+                1. System silently keeps checking until queues are open.
+            1c. DRM reports there is a problem with the job submission:
+                1. System sends an error email to affected user.
+                2. A block is placed on the affected part of the pipeline so that further submission attempts are not
+                   made until a user manually fixes the problem and removes the block.
+    12b. System detects that a job has been in the pending state for a long time:
+        1. System queries state of queue and pending reason according to the DRM.
+            1a. Queue is full:
+                1. No action is taken.
+            1b. Resource requirements will never be met:
+                1. Job switched to queue offering sufficient resources
+                    1a. No such queue exists:
+                        1. Job cancelled and resubmitted with lower requirements
+                            1a. Job fails a single time with the lower requirements due to running out of resources:
+                                see (12a|1c)
 
 If the system detects an error that might be resolvable through repetition, perhaps with parameter changes that will not affect the result, it will automatically attempt to recover from the error without bothering the user.
 
