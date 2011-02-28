@@ -79,9 +79,26 @@ This document describes the functional requirements.
 
 ## Main Success Scenario
 
-A user has some data accessible to the nodes of a computing cluster and wishes to analyse it by running a series of analysis tools over it. The user uses the VRPipe system to choose or create a new pipeline, configured as appropriate for the data. The system then automatically runs the pipeline in the background. As it runs the user has the option of monitoring its progress and getting an estimated time of completion. The system sends the user a notice when the pipeline completes. Optionally, the user can query the system about what the pipeline did and where the results are. 
+    1. Researcher accesses one of the VRPipe interfaces for initiating a pipeline.
+    2. System asks for a definition of the input data.
+    3. Researcher provides details.
+
+    4. System presents a choice of pre-defined whole pipelines and individual actions that are compatible with the type of input or previous selection, and also options to custom define a new action, or to finish selection.
+    5. Researcher makes a selection.
+    6. System records the selection, appending it to the new pipeline being created.
+    4-6 repeated until Researcher chooses to finish selection.
+
+    7. System presents a summary of the newly defined pipeline.
+    9. System asks for a user-friendly name for the pipeline.
+    10. User supplies a name.
+    11. System finalises and enables the new pipeline, then terminates the interface for pipeline initialisation.
+    12. In the background, the System begins executing steps of the pipeline.
+    13. System emails Researcher when the pipeline completes. 
 
 ## Alternate Scenarios
+
+    * At any time, any authorised user can request to see the status of the system:
+        1. 
 
 If the system detects an error that might be resolvable through repetition, perhaps with parameter changes that will not affect the result, it will automatically attempt to recover from the error without bothering the user.
 
