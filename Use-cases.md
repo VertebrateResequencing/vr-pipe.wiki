@@ -57,6 +57,10 @@ This document describes the functional requirements.
         1. If known, system reports why installation failed, eg. no permission to write files.
         2. System exits in failure.
 
+## Special Requirements
+
+* Database and DRM abstraction, to improve portability
+
 ***
 
 # Use Case UC2: Run Pipeline
@@ -185,3 +189,10 @@ This document describes the functional requirements.
             1b. DRM claims job is running, or user chooses to trigger this behaviour following (12g:1a):
                 1. System kills the process associated with the problematic step, clears the job from the DRM if
                    possible, then as (12f).
+
+## Special Requirements
+
+* Database-based storage of state: minimise file-system access; increase concurrency; survive hardware and software crashes.
+* Store meta-information about and track locations of files in the database: minimise file-system access
+* Must not be a single process that discovers what jobs need to be submitted next for all pipelines: minimise time that the last pipeline wastes while waiting for earlier pipelines to be processed
+* There must be protection to ensure critical VRPipe processes are always running at any given moment, so that pipelines do not grind to a halt because a key process was killed.
