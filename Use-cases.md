@@ -133,7 +133,8 @@ This document describes the functional requirements.
             1c. DRM reports there is a problem with the job submission:
                 1. System sends an error email to affected user.
                 2. A block is placed on the affected part of the pipeline so that further submission attempts are not
-                   made until a user manually fixes the problem and removes the block.
+                   made until a user manually fixes the problem and removes the block. An interface is provided to
+                   investigate these problems easily.
     12b. System detects that a job has been in the pending state for a long time:
         1. System queries state of queue and pending reason according to the DRM.
             1a. Queue is full:
@@ -165,9 +166,22 @@ This document describes the functional requirements.
                 1,2 see (12a:1c)
     12e. System finds a job that was killed by the DRM due to some non-resource-related reason:
         1. Job is resubmitted with no alterations.
-    12d. System detects a job that failed whilst running, not due to being killed by the DRM:
-        
-
-If one of the steps of the pipeline encounters a non-recoverable error, the user is notified and provided sufficient information that they might be able to resolve the error themselves. A mechanism is provided to the user to either mark the error as resolved (so that the system will retry that step once more), or to force the system to go back one or more steps and try again from there, possibly with alternate parameters provided by the user for use in that particular case only.
-
-If the system detects that steps of the pipeline are not actively running when they should be, the system will check to see if they have been deliberately suspended in the third-party DRM. If they were and remain so for a long time, or if the DRM cannot be accessed for a long time, the user is notified. If they were not deliberately suspended, or if the user was notified in the previous case and chooses to trigger this behaviour, the system will kill the processes associated with the problematic step(s) and retry them automatically.
+    12f. System detects a job that failed whilst running, not due to being killed by the DRM:
+        1. System resubmits the job with no alterations.
+            1a. Job fails again:
+                1. System resubmits the job again.
+                    1a. Job fails again, and the failing action is defined with a failure behaviour:
+                        1. The failure behaviour is carried out. This may be to roll-back to a previous action and try
+                           from there.
+                    1b. Job fails again, and the failing action is normal:
+                        1,2 see (12a:1c)
+                        3. One option available to the user to resolve the problem is to to force the system to go back
+                           one or more steps and try again from there, possibly with alternate parameters provided by
+                           the user for use in this particular case only.
+    12g. System detects a job that was running, has not exited, but is no longer responding:
+        1. System queries DRM about job state.
+            1a. Job has been suspended by the DRM for a long time, or DRM cannot be reached for a long time:
+                1,2 see (12a:1a)
+            1b. DRM claims job is running, or user chooses to trigger this behaviour following (12g:1a):
+                1. System kills the process associated with the problematic step, clears the job from the DRM if
+                   possible, then as (12f).
