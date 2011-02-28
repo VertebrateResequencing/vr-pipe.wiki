@@ -57,6 +57,8 @@ This document describes the functional requirements.
         1. If known, system reports why installation failed, eg. no permission to write files.
         2. System exits in failure.
 
+***
+
 # Use Case UC2: Run Pipeline
 
 * Scope: VRPipe
@@ -125,7 +127,7 @@ This document describes the functional requirements.
         2. When state is OK, another attempt at scheduling (submitting) the job is made.
             1a. The DRM cannot be reached for a long time:
                 1. System sends an email warning to affected users.
-                2. System keeps trying (1), but will not email again for this event.
+                2. System keeps trying (12a:1), but will not email again for this event.
             1b. DRM reports that queues are closed:
                 1. System silently keeps checking until queues are open.
             1c. DRM reports there is a problem with the job submission:
@@ -141,9 +143,26 @@ This document describes the functional requirements.
                     1a. No such queue exists:
                         1. Job cancelled and resubmitted with lower requirements
                             1a. Job fails a single time with the lower requirements due to running out of resources:
-                                see (12a|1c)
-
-If the system detects an error that might be resolvable through repetition, perhaps with parameter changes that will not affect the result, it will automatically attempt to recover from the error without bothering the user.
+                                1,2 see (12a:1c)
+            1c. Resource requirements are much higher than the average resources used by previous similar jobs:
+                1. Job cancelled and resubmitted with lower requirements (1 s.d. above average)
+                    1a. Job had previously had its requirements increased due to failing at lower requirements:
+                        1. System sends a warning email to affected user (only 1 for this reason, action and pipeline)
+                        2. The job is left to continue pending in the hope it eventually runs.
+    12c. System detects that a running job has been running long enough that it will soon exceed run-time limits of the
+         queue it is running in:
+        1. Job switched to queue offering greater time limit and greater or equal other resources
+            1a. No such queue exists:
+                1. No action taken.
+    12d. System finds a job that was killed by the DRM due to using non-time resources greater than requested or
+         allowed by the queue the job was submitted to:
+        1. System adjusts the job's required resources by increasing the requested problem resource (either
+           speculatively if no previous similar jobs failed for the same reason, or to the average amount needed by
+           other similar jobs that failed for the same reason).
+        2. System resubmits the job with the new requirements, in a different queue if necessary.
+        1-2 repeated until the job no longer fails due to running out of resources.
+            2a. No queue allows for the increased resources desired:
+                1,2 see (12a:1c) 
 
 If one of the steps of the pipeline encounters a non-recoverable error, the user is notified and provided sufficient information that they might be able to resolve the error themselves. A mechanism is provided to the user to either mark the error as resolved (so that the system will retry that step once more), or to force the system to go back one or more steps and try again from there, possibly with alternate parameters provided by the user for use in that particular case only.
 
