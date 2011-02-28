@@ -107,6 +107,20 @@ This document describes the functional requirements.
                    successful commands compared to failed ones), and details of any current problems.
                 2. System presents an interface to optionally further drill down into the finer details.
 
+    * At any time, any authorised user can request to see the details of a particular pipeline:
+        1. User accesses one of the VRPipe interfaces for viewing pipelines.
+        2. System presents a summary of what actions the pipeline consisted of, with an optional drill-down to see the
+           individual command lines that were/will be run. It also describes the input and output data (type, location,
+           size).
+            2a. If the pipeline has completed, User has the option of verifying the result files have not lost
+                integrity:
+                1. System compares the file checksums stored immediately after the result files were created to the
+                   current file checksums.
+                    1a. Checksum comparison fails:
+                        1. System offers to roll-back the pipeline as little as possible in order to recreate the bad
+                           result files.
+
+
 If the system detects an error that might be resolvable through repetition, perhaps with parameter changes that will not affect the result, it will automatically attempt to recover from the error without bothering the user.
 
 If one of the steps of the pipeline encounters a non-recoverable error, the user is notified and provided sufficient information that they might be able to resolve the error themselves. A mechanism is provided to the user to either mark the error as resolved (so that the system will retry that step once more), or to force the system to go back one or more steps and try again from there, possibly with alternate parameters provided by the user for use in that particular case only.
