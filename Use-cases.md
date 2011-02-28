@@ -62,12 +62,20 @@ This document describes the functional requirements.
 * Scope: VRPipe
 * Level: user goal
 * Primary Actor: Researcher
-* Success Guarantee: .
+* Preconditions: User is authorised to use the system.
+* Success Guarantee: All input data analysed by the defined series of tools (run with their defined parameters) for this pipeline. Results integrity checked, stored and remain retrievable and verifiable. The actions that were carried out to generate the results were stored and remain retrievable. This particular pipeline won't be run again if neither input nor parameters change.
 
 ## Stakeholders and Interests
 
-* Developer: 
-* System Administrator: 
+* Researcher: needs a very easy way of carrying out an analysis on their dataset by choosing or creating a pipeline and running it. They need to be notified of non-recoverable errors and should have an option of monitoring progress, but otherwise wish to continue working on other things and not worry about the pipeline whilst it runs. They need to be notified when the pipeline has completed. They need to be able to remind themselves of what exactly the pipeline did, and what result files it generated.
+
+* Manager: wants to be able to define ongoing analysis projects and automate the start up and completion of their pipelines so that analyses occur without any human action at all.
+
+* System Administrator: wants resources of the compute cluster to be used efficiently and in the proscribed way.
+
+* Team Leader/Principle Investigator and External Collaborators: need to know when analyses (pipelines) have started or finished, have good estimates on completion time whilst they are still running, and be assured that once finished the results are complete and correct (their integrity has not been compromised).
+
+* Scientific Research Publication: may require complete details of an analysis (the specifics of each step of a pipeline), so this must be easily recallable after a pipeline has finished running.
 
 ## Main Success Scenario
 
