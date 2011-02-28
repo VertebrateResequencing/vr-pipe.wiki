@@ -162,10 +162,12 @@ This document describes the functional requirements.
         2. System resubmits the job with the new requirements, in a different queue if necessary.
         1-2 repeated until the job no longer fails due to running out of resources.
             2a. No queue allows for the increased resources desired:
-                1,2 see (12a:1c) 
+                1,2 see (12a:1c)
+    12e. System finds a job that was killed by the DRM due to some non-resource-related reason:
+        1. Job is resubmitted with no alterations.
+    12d. System detects a job that failed whilst running, not due to being killed by the DRM:
+        
 
 If one of the steps of the pipeline encounters a non-recoverable error, the user is notified and provided sufficient information that they might be able to resolve the error themselves. A mechanism is provided to the user to either mark the error as resolved (so that the system will retry that step once more), or to force the system to go back one or more steps and try again from there, possibly with alternate parameters provided by the user for use in that particular case only.
-
-If the system detects that steps of the pipeline are not getting scheduled for execution on the compute cluster for a long time, the user is notified.
 
 If the system detects that steps of the pipeline are not actively running when they should be, the system will check to see if they have been deliberately suspended in the third-party DRM. If they were and remain so for a long time, or if the DRM cannot be accessed for a long time, the user is notified. If they were not deliberately suspended, or if the user was notified in the previous case and chooses to trigger this behaviour, the system will kill the processes associated with the problematic step(s) and retry them automatically.
