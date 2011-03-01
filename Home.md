@@ -8,4 +8,4 @@ VRPipe is a proposed new pipeline system in the early analysis and design stages
 * [[Glossary]]
 
 # Elaboration
-TBA
+* Domain model: [[Domain-1.png]]
