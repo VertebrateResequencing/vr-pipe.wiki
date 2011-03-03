@@ -49,3 +49,15 @@ A user runs the run-pipeline Perl script for one or more pipelines, supplying th
 ### VRPipe
 
 VRPipe is the proposed new system.
+
+[[JobExecution-VRPipe.png|frame|alt=Figure JobExecution-VRPipe. VRPipe execution model]]
+
+A Manager Daemon runs on the system and periodically queries the Blackboard (database) for Pipeline Setups (previously created externally by users) that are not currently being processed. For each of those a new process is spawned to consider the state of that Pipeline Setup. For each Data Element of that Pipeline Setup, the next un-started Action of that Pipeline is triggered, which may create new Submissions on the Blackboard. Actions that have already started but not yet completed have their Submissions queried to see if all are complete yet; if so the Action is marked as completed.
+
+Independently a Submission Daemon runs on the system and periodically queries the Blackboard for incomplete Submissions (regardless of which Pipeline they are for). It handles failed ones appropriately, groups together similar ones (those sharing the same Requirements) and submits those to the DRM. What the DRM will end up executing on a given compute node is a small Perl one-liner that forks to do 2 things: send a periodic "heart-beat" to the Blackboard so that the Submission Daemon can know the health of each Job irrespective of the health of the DRM; execute the cmd line described by the Job the Submission was for. If the cmd line completes successfully the one-liner records success of the Job on the Blackboard. The Submission Daemon will then later interpret success of the Job as success of the Submission and record that on the Blackboard as well.
+
+* Multiple pipelines have their needs considered simultaneously.
+* Central management of all pipelines without any user action.
+* Different pipelines can have their Submissions grouped together for efficient use of the DRM and system resources.
+* All state-tracking and communication is via a centralised database.
+* Minimised querying of the DRM.
