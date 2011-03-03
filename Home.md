@@ -61,3 +61,4 @@ Independently a Submission Daemon runs on the system and periodically queries th
 * Different pipelines can have their Submissions grouped together for efficient use of the DRM and system resources.
 * All state-tracking and communication is via a centralised database.
 * Minimised querying of the DRM.
+* Different processes handle Pipeline maintenance (new Submission creation) and execution of pipeline steps (submitting Submissions to the DRM), allowing these to run in parallel and minimise wasted times.
