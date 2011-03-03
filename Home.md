@@ -44,6 +44,7 @@ A user runs the run-pipeline Perl script for one or more pipelines, supplying th
 * Not all command lines are necessarily executed via the DRM, possibly resulting in inappropriate use of system resources.
 * Those command lines that are submitted to the DRM are independent; similar jobs will not be grouped for efficiency.
 * State-tracking is primarily on-disc. Some Pipelines currently have an ad-hoc system of storing their completion state in a database, but this is not a generalised system. Action completion state is almost exclusively stored on disc, which is grossly inefficient for "high-performance" file systems such as Lustre.
+* A single run-pipeline process can centrally manage all pipelines, so you only have to worry about keeping one process up and running to have confidence all your pipelines are being processed.
 
 ### VRPipe
 
