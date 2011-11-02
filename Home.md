@@ -6,7 +6,7 @@ New developers, or those interested in how and why VRPipe came about, can read t
 * [[Elaboration]]
 
 # Overview of Future Plans
-Developers should see the more detailed [[Task List]]
+Developers should consult the [[Backlog]]
 
 ## To complete transition from old system to VRPipe
 
