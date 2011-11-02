@@ -1,4 +1,4 @@
-VRPipe is a new pipeline, still under development but at the stage now where it is being used in production.
+VRPipe is a new pipeline management system, still under development but at the stage now where it is being used in production.
 
 New developers, or those interested in how and why VRPipe came about, can read the original design documentation:
 
@@ -6,6 +6,7 @@ New developers, or those interested in how and why VRPipe came about, can read t
 * [[Elaboration]]
 
 # Overview of Future Plans
+Developers should see the more detailed [[Task List]]
 
 ## To complete transition from old system to VRPipe
 
