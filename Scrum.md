@@ -1,6 +1,6 @@
 We will be developing VRPipe using the [Scrum methodology](http://en.wikipedia.org/wiki/Scrum_%28development%29) as far as possible. With so few people, Sendu will have to take the roles of 'Product Owner', 'Scrum Master' and 'team member'.
 
-* Daily scrum meetings will be from 9:45-10am Tuesday to Thursday and 11:15-11:30am Friday, in the office.
+* Daily scrum meetings will be from 9:45-10am Tuesday to Thursday and 10:30-10:45am Friday, in the office.
 * Sprints will last 1 week, with the planning meeting on Mondays 10-11am, and the review and retrospective on Fridays 4-5pm; locations TBA
 * This means a weekly "release" of VRPipe, which in practical terms means code for the sprint must be locked down early on Friday morning (before the daily scrum) so that the entire test suite can be run prior to a new master being tagged and the code going into production in time for the review at 4pm.
 
