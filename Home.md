@@ -11,7 +11,6 @@ Developers should enter the [[Scrum]] for details.
 ## To complete transition from old system to VRPipe
 
 * Improved VRTrack DataSource
-* Possible need for iRods DataSource?
 * Bring over VertRes pipelines to VRPipe
 
 ## Before talking about VRPipe publicly
@@ -20,7 +19,6 @@ Developers should enter the [[Scrum]] for details.
 * Convert trigger and dispatch scripts into daemons that can email out successes and problems
 * New cmd-line interface for creating new pipelines
 * New cmd-line interface for setting up pipelines
-* New cmd-line interface for altering an existing pipeline setup
 * Complete POD documentation, and an overview guide on this wiki
 
 ## For the paper
