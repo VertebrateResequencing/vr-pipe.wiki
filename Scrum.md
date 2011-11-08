@@ -8,6 +8,7 @@ We will be developing VRPipe using the [Scrum methodology](http://en.wikipedia.o
 
 * [[Product Backlog]]: the prioritised master list of everything that needs to get done
 * [[Sprint Backlog]]: what we've agreed to get done this week
+* [[Sprint Completions]]: things from the Product Backlog we've completed
 
 # Acceptance Criteria
 
