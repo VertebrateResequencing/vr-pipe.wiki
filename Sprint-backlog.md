@@ -9,5 +9,5 @@ For the week 2011-11-28 - 2011-12-02
 
     5e. = cj
 
-    7 = sb (convert over frontends to use FrontEnd.pm)
+    7 = sb (convert over frontends to use FrontEnd.pm; test DataSources when the user makes them - and resolve what happens if they don't use the frontend and there is a user error)
     6 = sb
