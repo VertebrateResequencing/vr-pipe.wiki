@@ -1,4 +1,4 @@
-For the week 2011-11-21 - 2011-11-25
+For the week 2011-11-28 - 2011-12-02
 
     1. = sm
 
@@ -9,4 +9,5 @@ For the week 2011-11-21 - 2011-11-25
 
     5e. = cj
 
-    7c. & improve 7 = sb
+    7 = sb (convert over frontends to use FrontEnd.pm)
+    6 = sb
