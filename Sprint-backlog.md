@@ -1,14 +1,14 @@
-For the week 2011-12-05 - 2011-12-09
+For the week 2011-12-12 - 2011-12-16
 
-    1. = sm
-
-    5a. & 5c. = sm
-        5c.1. consistent way of getting in lists for an option?
+    1a. = sm (filter on metadata for vrpipe datasource)
+    3 = sm
 
     5f. = jm
     4. = jm
 
-    5e. = cj
+    5e.4. = cj (populations)
 
-    3. = sb
-    5j.1 = sb (and delete unimproved mapped g1k bams)
+    2 = nw
+
+    5j = sb (and delete unimproved mapped g1k bams)
+    new bas column, make code installable externally = sb    
