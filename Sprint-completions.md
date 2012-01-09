@@ -15,9 +15,12 @@ This page shows things that used to be on the [[Product Backlog]] that were impl
 7a
 7c
 5j.1
+delete unimproved mapped g1k bams
+new bas column, make code installable externally
 
 ## sm
 
 1
+1a. = sm (filter on metadata for vrpipe datasource)
 5a
 5c
