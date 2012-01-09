@@ -1,6 +1,5 @@
-For the week 2011-12-12 - 2011-12-16
+For the week 2012-01-09 - 2012-01-13
 
-    1a. = sm (filter on metadata for vrpipe datasource)
     3 = sm
 
     5f. = jm
@@ -10,5 +9,4 @@ For the week 2011-12-12 - 2011-12-16
 
     2 = nw
 
-    5j = sb (and delete unimproved mapped g1k bams)
-    new bas column, make code installable externally = sb    
+    5j = sb
