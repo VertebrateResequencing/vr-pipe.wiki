@@ -6,6 +6,7 @@ This page shows things that used to be on the [[Product Backlog]] that were impl
 5e.2
 5e.3
 5e.5
+5e.4
 
 ## jm
 
@@ -24,3 +25,7 @@ new bas column, make code installable externally
 1a. = sm (filter on metadata for vrpipe datasource)
 5a
 5c
+
+## nw
+
+2a
