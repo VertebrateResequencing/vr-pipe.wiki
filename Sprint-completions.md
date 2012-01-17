@@ -2,30 +2,39 @@ This page shows things that used to be on the [[Product Backlog]] that were impl
 
 ## cj
 
-5e.1
-5e.2
-5e.3
-5e.5
-5e.4
+        5e. SNP calling pipeline
+            5e.1. Bam chr chunking method/step
+            5e.2. samtools mpileup step
+            5e.3. gatk snp calling step
+            5e.4. Investigate need for other snp caller steps
+            5e.5. VCF merge step
 
 ## jm
 
 ## sb
 
-7b
-7a
-7c
-5j.1
-delete unimproved mapped g1k bams
-new bas column, make code installable externally
+    7. Complete vrpipe-setup interface:
+        7a. Allow PipelineSetups to be created
+        7b. Allow PipelineSetups to be turned off and on
+        7c. User who created a PipelineSetup should be recorded, so they can by default see only their own PipelineSetups when they use the various front-end interfaces
+
+            5j.1. VRPipe::File must know about files moving, so it knows StepOutputFiles haven't been deleted 
+
+    delete unimproved mapped g1k bams
+    new bas column, make code installable externally
 
 ## sm
 
-1
-1a. = sm (filter on metadata for vrpipe datasource)
-5a
-5c
+    1. New DataSource that can use other VRPipe PipelineSetups as the input
+
+        5a. Merge-up pipeline
+            5a.1. Tag-strip step
+            5a.2. Bam merge step
+            5a.3. Mark duplicates step
+            5a.4. Extract intervals step
+
+        5c. Bam splitting pipeline
+            5c.1. Bam split step
 
 ## nw
-
-2a
+        2a. Fast way of checking if results have changed
