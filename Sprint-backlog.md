@@ -1,4 +1,4 @@
-For the week 2012-01-16 - 2012-01-20
+For the week 2012-01-23 - 2012-01-27
 
     3 = sm
 
@@ -7,8 +7,10 @@ For the week 2012-01-16 - 2012-01-20
 
     13 = cj
 
-    2b & 2c = nw
+    5i.1 = nw
 
     5j = sb
 
-    stampy mapping = sb
+    stampy mapping, improvements = sb
+
+    15 = sb
