@@ -1,10 +1,5 @@
 Here is a list of VRPipe features that need to be implemented, highest priority first.
 
-    2. Extended and completed VRTrack DataSource:
-        2b. Method to get lane fastqs with metadata
-        2c. Investigate if other methods are needed
-            2c.1. Implement other methods
-
     3. Design a generic (DataSource-like?) DataSink API allowing a Step to output results to an arbitrary database table
         3a. Create a new VRPipe Persistent class as an example/default output table
         3b. Should be able to output to VRTrack as well
