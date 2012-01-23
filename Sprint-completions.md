@@ -37,4 +37,9 @@ This page shows things that used to be on the [[Product Backlog]] that were impl
             5c.1. Bam split step
 
 ## nw
+
+    2. Extended and completed VRTrack DataSource:
         2a. Fast way of checking if results have changed
+        2b. Method to get lane fastqs with metadata
+        2c. Investigate if other methods are needed
+            2c.1. Implement other methods
