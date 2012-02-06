@@ -1,13 +1,12 @@
-For the week 2012-01-30 - 2012-02-03
+For the week 2012-02-06 - 2012-02-10
 
     3 = sm
-    cram-related steps = sm
 
     5f. = jm
     4. = jm
 
-    problems with SNP pipelines? = cj
     13 = cj
+    tabs in vrpipe-setup
 
     5i.1 = nw
 
@@ -15,4 +14,4 @@ For the week 2012-01-30 - 2012-02-03
 
     stampy mapping, improvements = sb
 
-    15 = sb
+    improve 15 = sb
