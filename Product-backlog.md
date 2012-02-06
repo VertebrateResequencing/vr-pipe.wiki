@@ -6,9 +6,6 @@ Here is a list of VRPipe features that need to be implemented, highest priority 
 
     4. Investigate need for iRods DataSource
 
-    15. Step-stats table, to track details on how long each step takes to run and how much memory is used, overall and per PipelineSetup
-        15a. Current average+2sd to be used to override default Requirements
-
     5. Convert over remaining VertRes pipelines to VRPipe:
         5b. Merge-across pipeline
         5d. Dindel pipeline
