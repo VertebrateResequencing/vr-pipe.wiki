@@ -23,6 +23,9 @@ This page shows things that used to be on the [[Product Backlog]] that were impl
     delete unimproved mapped g1k bams
     new bas column, make code installable externally
 
+    15. Step-stats table, to track details on how long each step takes to run and how much memory is used, overall and per PipelineSetup
+        15a. Current average+2sd to be used to override default Requirements
+
 ## sm
 
     1. New DataSource that can use other VRPipe PipelineSetups as the input
@@ -35,6 +38,8 @@ This page shows things that used to be on the [[Product Backlog]] that were impl
 
         5c. Bam splitting pipeline
             5c.1. Bam split step
+
+    cram-related steps
 
 ## nw
 
