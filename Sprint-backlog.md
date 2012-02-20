@@ -1,6 +1,6 @@
 For the week 2012-02-06 - 2012-02-10
 
-    3 = sm
+    improve VRPipe datasource (filemetadata updating...) = sm
 
     5f. = jm
     4. = jm
@@ -10,6 +10,8 @@ For the week 2012-02-06 - 2012-02-10
 
     5i.1 = nw
 
+    3 = sb
+    
     5j = sb
 
     stampy mapping, improvements = sb
