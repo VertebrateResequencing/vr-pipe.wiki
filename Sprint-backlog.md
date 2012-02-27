@@ -1,6 +1,7 @@
-For the week 2012-02-06 - 2012-02-10
+For the week 2012-02-27 - 2012-03-01
 
     improve VRPipe datasource (filemetadata updating...) = sm
+    improve/add/new snp pipline? = sm
 
     5f. = jm
     4. = jm
@@ -17,3 +18,5 @@ For the week 2012-02-06 - 2012-02-10
     stampy mapping, improvements = sb
 
     improve 15 = sb
+
+    fix bug with vrpipe-outputs = sb
