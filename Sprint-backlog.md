@@ -1,17 +1,14 @@
-For the week 2012-03-05 - 2012-03-09
+For the week 2012-03-19 - 2012-03-23
 
     improve VRPipe datasource (filemetadata updating...) = sm -> cj
     improve/add/new snp pipline? = cj -> sm
 
     5f. = jm
 
-    13 = cj
-    tabs in vrpipe-setup
+    13c = cj
+    tabs and quotes in vrpipe-setup = cj
 
     5i.1 = nw
 
-    3 = sb
-    4. = sb
-    5j = sb
     stampy mapping, improvements = sb
-    improve 15 = sb
+    9 = sb
