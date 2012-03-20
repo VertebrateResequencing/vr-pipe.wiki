@@ -8,6 +8,8 @@ This page shows things that used to be on the [[Product Backlog]] that were impl
             5e.3. gatk snp calling step
             5e.4. Investigate need for other snp caller steps
             5e.5. VCF merge step
+        13a. Resolve issues with indexing
+        13b. Resolve issues with column types
 
 ## jm
 
@@ -25,6 +27,13 @@ This page shows things that used to be on the [[Product Backlog]] that were impl
 
     15. Step-stats table, to track details on how long each step takes to run and how much memory is used, overall and per PipelineSetup
         15a. Current average+2sd to be used to override default Requirements
+
+    3. Design a generic (DataSource-like?) DataSink API (decided not to do this; we VRTrack output steps instead)
+
+        5k. Investigate need for import (bam/fasta from file/iRods) pipelines?
+    4. Investigate need for iRods DataSource (decided not to do this; we have an iRods import step instead)
+
+        5j. Design a generic system equivalent of the StoreLane/Path pipeline (implemented as the archive_files pipeline)
 
 ## sm
 
