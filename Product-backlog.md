@@ -1,11 +1,5 @@
 Here is a list of VRPipe features that need to be implemented, highest priority first.
 
-    3. Design a generic (DataSource-like?) DataSink API allowing a Step to output results to an arbitrary database table
-        3a. Create a new VRPipe Persistent class as an example/default output table
-        3b. Should be able to output to VRTrack as well
-
-    4. Investigate need for iRods DataSource
-
     5. Convert over remaining VertRes pipelines to VRPipe:
         5b. Merge-across pipeline
         5d. Dindel pipeline
@@ -19,8 +13,6 @@ Here is a list of VRPipe features that need to be implemented, highest priority 
             5h.1. Investigate steps needed
         5i. RNA-seq & Chip-seq pipelines
             5i.1. Investigate steps needed
-        5j. Design a generic system equivalent of the StoreLane/Path pipelines, but that works on all pipeline outputs and isn't necessarily a "pipeline" a user sets up, but a daemon that acts based on low disc space
-        5k. Investigate need for import (bam/fasta from file/iRods) pipelines?
 
     6. Cmd-line interface to create new Steps and Pipelines
 
@@ -42,8 +34,8 @@ Here is a list of VRPipe features that need to be implemented, highest priority 
         12a. Resolve issues with parsing DRM output and resolving back to standard keywords
 
     13. Complete DB independence
-        13a. Resolve issues with indexing
-        13b. Resolve issues with column types
         13c. Get it working fully on Postgres
+
+    16. Support for submitting to multiple farms (of different types even, eg. cloud)
 
     14. Write & publish paper
