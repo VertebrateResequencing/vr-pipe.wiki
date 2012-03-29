@@ -6,7 +6,6 @@ Here is a list of VRPipe features that need to be implemented, highest priority 
             5d.1. Investigate latest Dindel to work out required steps
         5f. QC pipeline
             5f.1. Genotype checking step
-            5f.2. QC stats & graphs step (that generically works on genome & exome bams?)
         5g. SV calling pipeline
             5g.1. Investigate steps needed; avoid use of other pipeline systems
         5h. TE calling pipeline
