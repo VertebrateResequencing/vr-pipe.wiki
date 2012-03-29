@@ -35,6 +35,8 @@ This page shows things that used to be on the [[Product Backlog]] that were impl
 
         5j. Design a generic system equivalent of the StoreLane/Path pipeline (implemented as the archive_files pipeline)
 
+            5f.2. QC stats & graphs step that generically works on genome & exome bams
+
 ## sm
 
     1. New DataSource that can use other VRPipe PipelineSetups as the input
