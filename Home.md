@@ -6,13 +6,6 @@ New developers, or those interested in how and why VRPipe came about, can read t
 * [[Elaboration]]
 
 # Overview of Future Plans
-Developers should enter the [[Scrum]] for details.
-
-## To complete transition from old system to VRPipe
-
-* Bring over remaining VertRes pipelines to VRPipe
-* DataSink API
-* iRods DataSource
 
 ## Before talking about VRPipe publicly
 
@@ -23,4 +16,4 @@ Developers should enter the [[Scrum]] for details.
 
 ## For the paper
 
-* Complete database and DRM independence
+* Add Postgres and Grid Engine support
