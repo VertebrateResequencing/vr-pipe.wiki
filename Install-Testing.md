@@ -41,7 +41,7 @@ Install VRPipe:
     # you may encounter problems with the CPAN dependencies, most likely you will have to do:
     cpan
     cpan> force install Inline::Filters
-    cpan> cpan install JJNAPIORK/MooseX-Types-Parameterizable-0.07.tar.gz
+    cpan> install JJNAPIORK/MooseX-Types-Parameterizable-0.07.tar.gz
     cpan> q
     perl Build.PL
     ./Build test
