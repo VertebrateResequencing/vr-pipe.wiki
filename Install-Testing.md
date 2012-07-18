@@ -18,6 +18,8 @@ For subsequent testing, prepare a perlbrew shell (ignore this section if you hav
     perlbrew switch perl-5.14.2
     # which puts you in a new shell; so again we need to set the environment
     setenv PERL5LIB ""
+    setenv PERL_INLINE_DIRECTORY ".Inline"
+    mkdir .Inline
     setenv PERLBREW_ROOT /visible_to_all_nodes/mygroup/perlbrew
     source /visible_to_all_nodes/mygroup/perlbrew/etc/cshrc
 
