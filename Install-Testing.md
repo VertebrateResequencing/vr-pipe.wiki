@@ -20,6 +20,7 @@ For subsequent testing, prepare a perlbrew shell (ignore this section if you hav
     setenv PERL5LIB ""
     setenv PERL_INLINE_DIRECTORY ".Inline"
     mkdir .Inline
+    setenv SAMTOOLS /path/to/samtools_source_with_Makefile_having-fPIC-m64
     setenv PERLBREW_ROOT /visible_to_all_nodes/mygroup/perlbrew
     source /visible_to_all_nodes/mygroup/perlbrew/etc/cshrc
 
