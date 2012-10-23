@@ -7,13 +7,8 @@ New developers, or those interested in how and why VRPipe came about, can read t
 
 # Overview of Future Plans
 
-## Before talking about VRPipe publicly
-
-* Develop a web interface
-* Convert trigger and dispatch scripts into daemons that can email out successes and problems
-* New cmd-line interface for creating new pipelines
-* Complete POD documentation, and an overview guide on this wiki
-
 ## For the paper
 
-* Add Postgres and Grid Engine support
+* Improve web interface
+* Complete POD documentation, and an overview guide on this wiki
+* Add Postgres, Amazon Cloud and Grid Engine support
