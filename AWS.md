@@ -2,4 +2,5 @@
 
 The following set of guides take you through every step needed to run VRPipe in Amazon's Cloud. If you're already familiar with AWS and know how to do certain things, you can skip the guides that are not VRPipe-specific. If you're already familiar with VRPipe, you can skip the guides that are not AWS-specific.
 
-1. [[Create an AWS account]]
+1. [[Create an AWS account]] (not VRPipe-specific)
+2. [[Launch an EC2 instance]] (not VRPipe-specific)
