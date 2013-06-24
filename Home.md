@@ -11,4 +11,4 @@ New developers, or those interested in how and why VRPipe came about, can read t
 
 * Improve web interface
 * Complete POD documentation, and an overview guide on this wiki
-* Add Postgres, Amazon Cloud and Grid Engine support
+* Add Postgres support
