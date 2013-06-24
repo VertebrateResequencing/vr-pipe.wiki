@@ -5,6 +5,10 @@ New developers, or those interested in how and why VRPipe came about, can read t
 * [[Inception]]
 * [[Elaboration]]
 
+# Guides
+
+* [Using VRPipe in Amazon's Cloud](amazon_ec2)
+
 # Overview of Future Plans
 
 ## For the paper
