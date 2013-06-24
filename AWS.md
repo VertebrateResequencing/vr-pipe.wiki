@@ -22,7 +22,7 @@ In this situation most of the special requirements to not apply and you only nee
 
 1. [[Obtain VRPipe]] (not AWS-specific)
 2. [[Install VRPipe dependencies]] (not AWS-specific)
-3. [[Install MySQL]] or [[Use RDS]] (not VRPipe-specific, optional but recommended)
+3. [[Install MySQL]] or [[Use RDS]] (not VRPipe-specific, optional but recommended) or do nothing if using SQLite
 4. [[Configure VRPipe]] using the database details from step 3 or using SQLite, and the "local" scheduler (not AWS-specific)
 5. [[Install VRPipe]]  (not AWS-specific)
 6. [[Create an AMI]] (not VRPipe-specific) of your running instance, so that if this one gets terminated you can immediately launch another instance that restores you to the point where you had completed steps 1-5.
