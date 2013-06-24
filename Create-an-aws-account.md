@@ -1,0 +1,4 @@
+Before you can use any of Amazon's cloud services you must create a free account. During the account creation process you will need to provide credit card details, but will not be charged until you use some services that cost money. This means you can create a personal account associated with your personal credit card, but then immediately transfer over payment responsibilities to your work-place's account, and never be charged anything on your personal credit card.
+
+1. Go to [[http://aws.amazon.com/free/]] and click the "get started for free" button.
+![click the "get started for free" button](imgs/guides/aws/get_started_for_free_button.png)
