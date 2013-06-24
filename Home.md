@@ -7,7 +7,7 @@ New developers, or those interested in how and why VRPipe came about, can read t
 
 # Guides
 
-* [Using VRPipe in Amazon's Cloud](aws)
+* [Using VRPipe in Amazon's Cloud](AWS)
 
 # Overview of Future Plans
 
