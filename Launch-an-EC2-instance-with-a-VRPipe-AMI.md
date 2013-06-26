@@ -13,9 +13,9 @@ When launching a new EC2 instance you can either use an existing VRPipe AMI (one
 4. In the wizard that pops up, choose the Classic Wizard and click the Continue button.
 ![choose the Classic Wizard](imgs/guides/aws/ec2_launch_wizard_1.png)
 5. If using our public AMI (recommended to start with), select the "Community AMIs" tab, search for vrpipe, and select it from the list:
-![choose the Classic Wizard](imgs/guides/aws/ec2_launch_wizard_2a.png)
+![choose the Classic Wizard](imgs/guides/aws/ec2_launch_wizard_2a.png)  
 If using your own AMI, select the "My AMIs" tab and pick it from the list:
-![choose the Classic Wizard](imgs/guides/aws/ec2_launch_wizard_2b.png)
+![choose the Classic Wizard](imgs/guides/aws/ec2_launch_wizard_2b.png)  
 If you want to create your own AMI, start by basing it on an existing AMI such as one of those listed in the "Quick Start" tab:
 ![choose the Classic Wizard](imgs/guides/aws/ec2_launch_wizard_2c.png)
 6. Choose the number and type of instance. The type determines the performance of the machine, as explained in the drop-down menu. Make sure that if you have other instances you place this new instance into the same subnet or availability zone as them.
@@ -25,11 +25,11 @@ If you want to create your own AMI, start by basing it on an existing AMI such a
 ![just click Continue](imgs/guides/aws/ec2_launch_wizard_5.png)
 ![just click Continue](imgs/guides/aws/ec2_launch_wizard_6.png)
 8. If this is your first time launching an instance, choose 'Create a new Key Pair', enter a name for the pair, and click to download your key pair. Keep this file in a safe place; you'll need it later to ssh into your instance.
-![make a new key pair](imgs/guides/aws/ec2_launch_wizard_7a.png)
+![make a new key pair](imgs/guides/aws/ec2_launch_wizard_7a.png)  
 If you already have a Key Pair, select 'Choose from your existing Key Pairs' and select the one you made before.
 ![use an existing key pair](imgs/guides/aws/ec2_launch_wizard_7b.png)
 9. If you've never created a Security Group before (or never created one suitable for a cluster of communicating instances), pick 'Create a new Security Group' and enter a meaningful name and description. Keep the default port 22 rule. Add a new rule that is 'All TCP' with a source of the name of the security group you're creating. This will mean that all instances you create that use this new security group can freely communicate with each other on any TCP port, while still not allowing any external access.
-![create a new group with an all TCP rule](imgs/guides/aws/ec2_launch_wizard_8a.png)
+![create a new group with an all TCP rule](imgs/guides/aws/ec2_launch_wizard_8a.png)  
 If you previously created a suitable Security Group, select '....' and ....
 ![create a new group with an all TCP rule](imgs/guides/aws/ec2_launch_wizard_8b.png)
 10. Check the details and click the Launch button, then Close the wizard and wait for your new instance to become ready.
