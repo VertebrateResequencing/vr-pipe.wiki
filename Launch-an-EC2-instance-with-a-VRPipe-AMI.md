@@ -28,4 +28,20 @@ If you want to create your own AMI, start by basing it on an existing AMI such a
 ![make a new key pair](imgs/guides/aws/ec2_launch_wizard_7a.png)
 If you already have a Key Pair, select 'Choose from your existing Key Pairs' and select the one you made before.
 ![use an existing key pair](imgs/guides/aws/ec2_launch_wizard_7b.png)
-9. If you've never created a Security Group before (or never created one suitable for a cluster of communicating instances)
+9. If you've never created a Security Group before (or never created one suitable for a cluster of communicating instances), pick 'Create a new Security Group' and enter a meaningful name and description. Keep the default port 22 rule. Add a new rule that is 'All TCP' with a source of the name of the security group you're creating. This will mean that all instances you create that use this new security group can freely communicate with each other on any TCP port, while still not allowing any external access.
+![create a new group with an all TCP rule](imgs/guides/aws/ec2_launch_wizard_8a.png)
+If you previously created a suitable Security Group, select '....' and ....
+![create a new group with an all TCP rule](imgs/guides/aws/ec2_launch_wizard_8b.png)
+10. Check the details and click the Launch button, then Close the wizard and wait for your new instance to become ready.
+![click the Launch button](imgs/guides/aws/ec2_launch_wizard_9.png)
+![close the wizard](imgs/guides/aws/ec2_launch_wizard_10.png)
+![wait until new instance is running](imgs/guides/aws/ec2_wait_for_running.png)
+11. Select the instance and scroll down the pane below to find the "Public DNS". Open a terminal on your local machine, go to the directory where you have stored your key pair from step 8, make sure it has restrictive permissions (eg. `chmod 600 ec2_keypair.pem`), then ssh: `ssh -i ec2_keypair.pem ec2-user@<the public DNS>`.
+
+If you were using an existing VRPipe AMI, the guide is over. You're now logged in to your launched EC2 instance! See other guides on what to do next (ie. configure, install and use VRPipe). Don't forget to [[terminate your instance when you're done with it|Terminate an EC2 instance]], as you will be charged for any running instances you have, even if you're not using them to do anything.
+
+If you launched using a non-VRPipe AMI and want to create a VRPipe AMI now, continue with the next section.
+
+# Creating a VRPipe AMI
+
+Having followed the previous steps 1-11, you should now have a terminal where you are logged in to a machine running your desired OS, but it doesn't yet have any of VRPipe's dependencies installed.
