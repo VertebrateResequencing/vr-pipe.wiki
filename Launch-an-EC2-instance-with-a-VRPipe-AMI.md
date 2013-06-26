@@ -45,5 +45,16 @@ If you launched using a non-VRPipe AMI and want to create a VRPipe AMI now, cont
 
 # Creating a VRPipe AMI
 
-Having followed the previous 11 steps, you should now have a terminal where you are logged in to a machine running your desired OS, but it doesn't yet have any of VRPipe's dependencies installed. This is what we'll do next.
+Having followed the previous 11 steps, you should now have a terminal where you are logged in to a machine running your desired OS, but it doesn't yet have any of VRPipe's dependencies installed, nor other software packages we'll likely need. This is what we'll do next.
 
+1. Install the latest updates for your OS. When you first logged in you may have received a welcome message explaining how to do that.  
+`sudo yum -y update`
+2. Set the correct local time zone for yourself by looking in /usr/share/zoneinfo for a place that matches your location.  
+`sudo ln -sf /usr/share/zoneinfo/Europe/London /etc/localtime`
+3. Install gcc and make so that you can install other software.  
+`sudo yum -y install gcc make`
+4. Create an area you can download software to.  
+`cd; mkdir -p software/src; cd software/src`
+5. Install Redis, a requirement of VRPipe. For VRPipe's purposes, Redis does not need to be configured in any way or made to run at boot time; it only needs to be placed in the PATH.  
+`wget http://redis.googlecode.com/files/redis-2.6.14.tar.gz
+tar -xzf redis-2.6.14.tar.gz`
