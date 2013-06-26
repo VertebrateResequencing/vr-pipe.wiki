@@ -6,7 +6,7 @@ There are 4 special requirements to keep in mind for any successful VRPipe deplo
 
 * You need a MySQL database server that is both readable and writable from all nodes in your cluster.
 * You must have a shared filesystem, such that all nodes in your cluster can read and write to the same files (which is where your input and output data, and certain VRPipe directories should be stored).
-* It must be possible to ssh from any node in your cluster to any other node, without requiring a password.
+* It must be possible to ssh from any node in your cluster to any other node, without requiring user interaction.
 * For large clusters (more than hundreds of nodes), you should have a job scheduling system installed that is supported by VRPipe. Currently this means either LSF or SGE.
 
 # Getting Started with AWS
@@ -61,7 +61,7 @@ Now you can transfer some input data to your shared filesystem and then [[use VR
 
 * [[Use RDS]] (not VRPipe-specific)
 
-### Password-less SSH
+### Non-interactive SSH
 
 * alter .ssh/ ...
 
