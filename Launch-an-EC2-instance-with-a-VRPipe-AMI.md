@@ -65,7 +65,31 @@ Hit return 3 times to accept the defaults, then:
 `cat ~/.ssh/id_dsa.pub >> ~/.ssh/authorized_keys`
 4. Install gcc and make so that you can install other software.  
 `sudo yum -y install gcc make`
-5. Create an area you can download software to.  
+5. Install the MySQL client and Perl interface if you plan on using that (strongly recommended).  
+`sudo yum install -y mysql perl-DBD-MySQL`  
+If you want to run your MySQL server on the same instance as the VRPipe server (not recommended; instead you could use RDS), also install that as well:  
+`sudo yum install -y mysql-server`
+6. Install cpan so that VRPipe can later get its own CPAN dependencies. Also use cpan to update itself and install widely-used essential CPAN modules. Note that some modules ask a question during their installation process, so you will have to monitor the procedure and occasionally hit return to accept the default answer.
+`sudo yum install -y perl-CPAN`  
+`sudo cpan`  
+Reply yes to the question about auto-configuration, then:  
+`cpan> o conf init urllist`  
+(and answer 3, 32, 8 1 10)  
+`cpan> o conf prerequisites_policy follow`  
+`cpan> o conf build_requires_install_policy yes`  
+`cpan> o conf commit`  
+`cpan> install Bundle::CPAN`  
+`cpan> q`  
+If it reported that some of the modules failed to install, just try again (they most likely failed because they were dependent on another of the modules in Bundle::CPAN that hadn't been installed yet):  
+`sudo cpan`  
+`cpan> install Bundle::CPAN`  
+`cpan> q`
+7. Install the more difficult CPAN modules that VRPipe requires using your OS package management system.  
+`sudo yum install -y perl-XML-LibXSLT`
+8. Install some basic libraries that are needed by one or more of the 3rd party software that VRPipe is commonly used with.
+
+
+5. Create an area you can download software that isn't in your OS's package management system.  
 `cd; mkdir -p software/src; cd software/src`
 6. Install Redis, a requirement of VRPipe. For VRPipe's purposes, Redis does not need to be configured in any way or made to run at boot time; it only needs to be placed in the PATH.  
 `wget http://redis.googlecode.com/files/redis-2.6.14.tar.gz`  
@@ -73,4 +97,4 @@ Hit return 3 times to accept the defaults, then:
 `cd redis-2.6.14`  
 `make`  
 `sudo cp src/redis-server src/redis-cli /usr/local/bin`
-7. 
+7. If you w
