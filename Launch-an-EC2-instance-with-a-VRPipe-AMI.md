@@ -37,11 +37,13 @@ If you previously created a suitable Security Group, select '....' and ....
 ![close the wizard](imgs/guides/aws/ec2_launch_wizard_10.png)
 ![wait until new instance is running](imgs/guides/aws/ec2_wait_for_running.png)
 11. Select the instance and scroll down the pane below to find the "Public DNS". Open a terminal on your local machine, go to the directory where you have stored your key pair from step 8, make sure it has restrictive permissions (eg. `chmod 600 ec2_keypair.pem`), then ssh: `ssh -i ec2_keypair.pem ec2-user@<the public DNS>`.
+![log in to the instance](imgs/guides/aws/ec2_log_in.png)
 
-If you were using an existing VRPipe AMI, the guide is over. You're now logged in to your launched EC2 instance! See other guides on what to do next (ie. configure, install and use VRPipe). Don't forget to [[terminate your instance when you're done with it|Terminate an EC2 instance]], as you will be charged for any running instances you have, even if you're not using them to do anything.
+If you were using an existing VRPipe AMI, the guide is over: you're now logged in to your launched EC2 instance! See other guides on what to do next (ie. configure, install and use VRPipe). Don't forget to [[terminate your instance when you're done with it|Terminate an EC2 instance]], as you will be charged for any running instances you have, even if you're not using them to do anything.
 
 If you launched using a non-VRPipe AMI and want to create a VRPipe AMI now, continue with the next section.
 
 # Creating a VRPipe AMI
 
-Having followed the previous steps 1-11, you should now have a terminal where you are logged in to a machine running your desired OS, but it doesn't yet have any of VRPipe's dependencies installed.
+Having followed the previous 11 steps, you should now have a terminal where you are logged in to a machine running your desired OS, but it doesn't yet have any of VRPipe's dependencies installed. This is what we'll do next.
+
