@@ -51,10 +51,26 @@ Having followed the previous 11 steps, you should now have a terminal where you 
 `sudo yum -y update`
 2. Set the correct local time zone for yourself by looking in /usr/share/zoneinfo for a place that matches your location.  
 `sudo ln -sf /usr/share/zoneinfo/Europe/London /etc/localtime`
-3. Install gcc and make so that you can install other software.  
+3. Alter the ssh config of the user that will run VRPipe (and possibly SGE) to allow non-interactive ssh logins to other instances.  
+`nano ~/.ssh/config` and enter the following:  
+Host *  
+UserKnownHostsFile=/dev/null  
+StrictHostKeyChecking=no  
+LogLevel=quiet  
+`(then ctrl-x, y, return to save)`  
+`chmod 644 ~/.ssh/config`  
+As long as this AMI you are now creating will not be made public, also create a passphrase-less self-authorizing key:  
+`ssh-keygen -t dsa`  
+Hit return 3 times to accept the defaults, then:  
+`cat ~/.ssh/id_dsa.pub >> ~/.ssh/authorized_keys`
+4. Install gcc and make so that you can install other software.  
 `sudo yum -y install gcc make`
-4. Create an area you can download software to.  
+5. Create an area you can download software to.  
 `cd; mkdir -p software/src; cd software/src`
-5. Install Redis, a requirement of VRPipe. For VRPipe's purposes, Redis does not need to be configured in any way or made to run at boot time; it only needs to be placed in the PATH.  
-`wget http://redis.googlecode.com/files/redis-2.6.14.tar.gz
-tar -xzf redis-2.6.14.tar.gz`
+6. Install Redis, a requirement of VRPipe. For VRPipe's purposes, Redis does not need to be configured in any way or made to run at boot time; it only needs to be placed in the PATH.  
+`wget http://redis.googlecode.com/files/redis-2.6.14.tar.gz`  
+`tar -xzf redis-2.6.14.tar.gz`  
+`cd redis-2.6.14`  
+`make`  
+`sudo cp src/redis-server src/redis-cli /usr/local/bin`
+7. 
