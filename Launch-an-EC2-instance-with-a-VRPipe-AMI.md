@@ -88,18 +88,22 @@ If it reported that some of the modules failed to install, just try again (they 
 `cpan> q`
 8. Install the more problematic CPAN modules that VRPipe requires using your OS package management system.  
 `sudo yum install -y perl-XML-LibXSLT perl-Devel-Cover`
-9. Create an area you can download and install software that isn't in your OS's package management system. Add this location to environment variables for ease of use.
+9. Create an area you can download and install software that isn't in your OS's package management system. Add this location to environment variables for ease of use. The shell login script will be arranged in such a way that the software directory can be moved to a shared filesystem where another shell login script will be sourced, allowing changes to software and environment variables without having to alter the AMI.  
 `cd; mkdir software; cd software`  
-`perl -MCwd -e 'print q[export SOFTWAREDIR=], cwd, "\n";' >> ~/.bash_profile`  
-`mkdir bin; `  
+`echo "if [ -f /shared/software/.profile ]; then . /shared/software/.profile; fi" >> ~/.bash_profile`  
+`perl -MCwd -e 'print q[if [ -z "$SOFTWAREDIR" ]; then export SOFTWAREDIR=], cwd, "; fi\n";' >> ~/.bash_profile`  
+`mkdir bin`  
+`echo export LOCALBIN=\$SOFTWAREDIR/bin >> ~/.bash_profile`  
+`echo export PATH=\$LOCALBIN:\$PATH >> ~/.bash_profile`  
 `mkdir src; echo export SRCDIR=\$SOFTWAREDIR/src >> ~/.bash_profile`  
+`mkdir -p lib/perl5; echo export PERL5LIB=\$SOFTWAREDIR/lib/perl5 >> ~/.bash_profile`  
 `source ~/.bash_profile`
 10. Install Redis, a requirement of VRPipe. For VRPipe's purposes, Redis does not need to be configured in any way or made to run at boot time; it only needs to be placed in the PATH.  
 `cd $SRCDIR; wget http://redis.googlecode.com/files/redis-2.6.14.tar.gz`  
 `tar -xzf redis-2.6.14.tar.gz`  
 `cd redis-2.6.14`  
 `make`  
-`sudo cp src/redis-server src/redis-cli /usr/local/bin`
+`cp src/redis-server src/redis-cli $LOCALBIN/`
 11. Use git to download the latest version of VRPipe, and make sure it is the stable version. Then install its CPAN dependencies (as with the previous CPAN module installations, you will have to monitor it for questions to answer, and on failure first just try installing again). Don't actually configure or install VRPipe though.  
 `cd $SRCDIR; git clone git://github.com/VertebrateResequencing/vr-pipe.git; cd vr-pipe;`  
 `git checkout master`  
@@ -110,24 +114,30 @@ Repeat `perl Build.PL` and `sudo ./Build installdeps` until the former no longer
 `cpan> q`  
 When all the dependencies have successfully installed, clean up the directory to be ready to use by the user of your AMI:  
 `./Build realclean`  
-Also set some environment variables which will help with other things later on.
-echo export 
-12. Optionally, install gitflow, which may come in handy should you decide to do any development.  
+Carry out some additional recommended setup for VRPipe:
+`mkdir ~/.Inline; echo export PERL_INLINE_DIRECTORY=\$HOME/.Inline >> ~/.bash_profile`
+12. Now that all the basic CPAN dependencies have been installed as root, set up local::lib to make it easy to subsequently install CPAN modules to $SOFTWAREDIR without root privileges.  
+`sudo cpan local::lib`  
+`echo export PERL_LOCAL_LIB_ROOT=\$SOFTWAREDIR >> ~/.bash_profile`  
+`echo export PERL_MB_OPT=\"--install_base \$SOFTWAREDIR\" >> ~/.bash_profile`  
+`echo export PERL_MM_OPT=\"INSTALL_BASE=\$SOFTWAREDIR\" >> ~/.bash_profile`  
+`source ~/.bash_profile`
+13. Optionally, install gitflow, which may come in handy should you decide to do any development.  
 `cd $SRCDIR`  
 `wget --no-check-certificate -q -O - https://raw.github.com/nvie/gitflow/develop/contrib/gitflow-installer.sh | sudo bash`  
 `sudo chown -R ec2-user:ec2-user gitflow`
-13. Optionally, install whatever 3rd-party software you're most likely to use in your VRPipe pipelines, eg. some of the bioinformatics software we used for the 1000 genomes project and similar sequencing projects.  
+14. Optionally, install whatever 3rd-party software you're most likely to use in your VRPipe pipelines, eg. some of the bioinformatics software we used for the 1000 genomes project and similar sequencing projects.  
 fastqcheck:  
 `cd $SRCDIR`  
 `git clone git://github.com/VertebrateResequencing/fastqcheck.git; cd fastqcheck`  
 `gcc -std=c99 readseq.c fastqcheck.c -o fastqcheck -lm`  
-`sudo cp fastqcheck /usr/local/bin/`  
+`cp fastqcheck $LOCALBIN/`  
 samtools:  
 `cd $SRCDIR`  
 `git clone git://github.com/samtools/samtools.git; cd samtools`  
 `nano Makefile` and edit the CFLAGS line by appending `-fPIC -m64` before using `ctrl-x, y, return` to save  
 `make`  
-`sudo cp samtools bcftools/bcftools misc/bamcheck misc/plot-bamcheck /usr/local/bin/`  
+`cp samtools bcftools/bcftools misc/bamcheck misc/plot-bamcheck $LOCALBIN/`  
 `echo export SAMTOOLS=\$SRCDIR/samtools >> ~/.bash_profile`  
 bwa:
 `cd $SRCDIR`  
