@@ -69,8 +69,8 @@ Hit return 3 times to accept the defaults, then:
 `sudo yum install -y mysql perl-DBD-MySQL`  
 If you want to run your MySQL server on the same instance as the VRPipe server (not recommended; instead you could use RDS), also install that as well:  
 `sudo yum install -y mysql-server`
-6. Install some libraries that are needed by one or more of the 3rd party software that VRPipe is commonly used with. Also install git to allow downloading, updating and possible development of some software, including VRPipe itself.  
-`sudo yum install -y zlib-devel libxslt-devel ncurses ncurses-devel git`
+6. Install some libraries that are needed by one or more of the 3rd party software that VRPipe is commonly used with. Also install git to allow downloading, updating and possible development of some software, including VRPipe itself. Finally, we also install java 1.7 and ant for 3rd party software that needs it.  
+`sudo yum install -y zlib-devel libxslt-devel ncurses ncurses-devel git java-1.7.0-openjdk java-1.7.0-openjdk-devel ant`
 7. Install cpan so that VRPipe can later get its own CPAN dependencies. Also use cpan to update itself and install widely-used essential CPAN modules. Note that some modules ask a question during their installation process, so you will have to monitor the procedure and occasionally hit return to accept the default answer.
 `sudo yum install -y perl-CPAN`  
 `sudo cpan`  
@@ -154,3 +154,6 @@ bwa:
 `git checkout master`  
 `make`  
 `cp bwa $LOCALBIN/bwa-0.7.5a-r405; ln -s $LOCALBIN/bwa-0.7.5a-r405 $LOCALBIN/bwa`  
+gatk (only do this if your AMI will remain private and you are an academic non-profit):  
+`cd $SRCDIR`  
+`git clone https://github.com/broadgsa/gatk-protected.git; cd gatk-protected`  
