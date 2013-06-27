@@ -69,7 +69,9 @@ Hit return 3 times to accept the defaults, then:
 `sudo yum install -y mysql perl-DBD-MySQL`  
 If you want to run your MySQL server on the same instance as the VRPipe server (not recommended; instead you could use RDS), also install that as well:  
 `sudo yum install -y mysql-server`
-6. Install cpan so that VRPipe can later get its own CPAN dependencies. Also use cpan to update itself and install widely-used essential CPAN modules. Note that some modules ask a question during their installation process, so you will have to monitor the procedure and occasionally hit return to accept the default answer.
+6. Install some libraries that are needed by one or more of the 3rd party software that VRPipe is commonly used with. Also install git to allow downloading, updating and possible development of some software, including VRPipe itself.  
+`sudo yum install -y zlib-devel libxslt-devel ncurses ncurses-devel git`
+7. Install cpan so that VRPipe can later get its own CPAN dependencies. Also use cpan to update itself and install widely-used essential CPAN modules. Note that some modules ask a question during their installation process, so you will have to monitor the procedure and occasionally hit return to accept the default answer.
 `sudo yum install -y perl-CPAN`  
 `sudo cpan`  
 Reply yes to the question about auto-configuration, then:  
@@ -84,17 +86,27 @@ If it reported that some of the modules failed to install, just try again (they 
 `sudo cpan`  
 `cpan> install Bundle::CPAN`  
 `cpan> q`
-7. Install the more difficult CPAN modules that VRPipe requires using your OS package management system.  
-`sudo yum install -y perl-XML-LibXSLT`
-8. Install some basic libraries that are needed by one or more of the 3rd party software that VRPipe is commonly used with.
-
-
-5. Create an area you can download software that isn't in your OS's package management system.  
+8. Install the more problematic CPAN modules that VRPipe requires using your OS package management system.  
+`sudo yum install -y perl-XML-LibXSLT perl-Devel-Cover`
+9. Create an area you can download software that isn't in your OS's package management system.  
 `cd; mkdir -p software/src; cd software/src`
-6. Install Redis, a requirement of VRPipe. For VRPipe's purposes, Redis does not need to be configured in any way or made to run at boot time; it only needs to be placed in the PATH.  
+10. Install Redis, a requirement of VRPipe. For VRPipe's purposes, Redis does not need to be configured in any way or made to run at boot time; it only needs to be placed in the PATH.  
 `wget http://redis.googlecode.com/files/redis-2.6.14.tar.gz`  
 `tar -xzf redis-2.6.14.tar.gz`  
 `cd redis-2.6.14`  
 `make`  
 `sudo cp src/redis-server src/redis-cli /usr/local/bin`
-7. If you w
+11. Use git to download the latest version of VRPipe, and make sure it is the stable version. Then install its CPAN dependencies (as with the previous CPAN module installations, you will have to monitor it for questions to answer, and on failure first just try installing again). Don't actually configure or install VRPipe though.  
+`cd ~/software/src; git clone git://github.com/VertebrateResequencing/vr-pipe.git; cd vr-pipe;`  
+`git checkout master`  
+Repeat `perl Build.PL` and `sudo ./Build installdeps` until the former no longer suggests you run the latter and instead asks a configuration question; you can ctrl-c to quit Build.PL at that point without answering any questions. Some of the CPAN modules may not install even on repeated retries, in which case follow the advice in the README file on how to install the problematic ones. For example:  
+`sudo cpan`  
+`cpan> force install Inline::Filters`  
+`cpan> install JJNAPIORK/MooseX-Types-Parameterizable-0.07.tar.gz`  
+`cpan> q`  
+When all the dependencies have successfully installed, clean up the directory to be ready to use by the user of your AMI:  
+`./Build realclean`
+12. Optionally, install gitflow, which may come in handy should you decide to do any development.  
+`cd ~/software/src`  
+`wget --no-check-certificate -q -O - https://raw.github.com/nvie/gitflow/develop/contrib/gitflow-installer.sh | sudo bash`  
+`sudo chown -R ec2-user:ec2-user gitflow`
