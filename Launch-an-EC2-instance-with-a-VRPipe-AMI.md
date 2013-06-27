@@ -13,13 +13,13 @@ When launching a new EC2 instance you can either use an existing VRPipe AMI (one
 4. In the wizard that pops up, choose the Classic Wizard and click the Continue button.
 ![choose the Classic Wizard](imgs/guides/aws/ec2_launch_wizard_1.png)
 5. If using our public AMI (recommended to start with), select the "Community AMIs" tab, search for vrpipe, and select it from the list:
-![choose the Classic Wizard](imgs/guides/aws/ec2_launch_wizard_2a.png)  
+![find our AMI in the Community tab](imgs/guides/aws/ec2_launch_wizard_2a.png)  
 If using your own AMI, select the "My AMIs" tab and pick it from the list:
-![choose the Classic Wizard](imgs/guides/aws/ec2_launch_wizard_2b.png)  
+![find your AMI in the My AMIs tab](imgs/guides/aws/ec2_launch_wizard_2b.png)  
 If you want to create your own AMI, start by basing it on an existing AMI such as one of those listed in the "Quick Start" tab:
-![choose the Classic Wizard](imgs/guides/aws/ec2_launch_wizard_2c.png)
+![pick a base OS AMI from the quick start tab](imgs/guides/aws/ec2_launch_wizard_2c.png)
 6. Choose the number and type of instance. The type determines the performance of the machine, as explained in the drop-down menu. Make sure that if you have other instances you place this new instance into the same subnet or availability zone as them.
-![choose the Classic Wizard](imgs/guides/aws/ec2_launch_wizard_3.png)
+![choose the number and type of instance](imgs/guides/aws/ec2_launch_wizard_3.png)
 7. You probably won't need to change anything on the next 3 screens of the wizard; just click Continue on them all.
 ![just click Continue](imgs/guides/aws/ec2_launch_wizard_4.png)
 ![just click Continue](imgs/guides/aws/ec2_launch_wizard_5.png)
@@ -88,16 +88,20 @@ If it reported that some of the modules failed to install, just try again (they 
 `cpan> q`
 8. Install the more problematic CPAN modules that VRPipe requires using your OS package management system.  
 `sudo yum install -y perl-XML-LibXSLT perl-Devel-Cover`
-9. Create an area you can download software that isn't in your OS's package management system.  
-`cd; mkdir -p software/src; cd software/src`
+9. Create an area you can download and install software that isn't in your OS's package management system. Add this location to environment variables for ease of use.
+`cd; mkdir software; cd software`  
+`perl -MCwd -e 'print q[export SOFTWAREDIR=], cwd, "\n";' >> ~/.bash_profile`  
+`mkdir bin; `  
+`mkdir src; echo export SRCDIR=\$SOFTWAREDIR/src >> ~/.bash_profile`  
+`source ~/.bash_profile`
 10. Install Redis, a requirement of VRPipe. For VRPipe's purposes, Redis does not need to be configured in any way or made to run at boot time; it only needs to be placed in the PATH.  
-`wget http://redis.googlecode.com/files/redis-2.6.14.tar.gz`  
+`cd $SRCDIR; wget http://redis.googlecode.com/files/redis-2.6.14.tar.gz`  
 `tar -xzf redis-2.6.14.tar.gz`  
 `cd redis-2.6.14`  
 `make`  
 `sudo cp src/redis-server src/redis-cli /usr/local/bin`
 11. Use git to download the latest version of VRPipe, and make sure it is the stable version. Then install its CPAN dependencies (as with the previous CPAN module installations, you will have to monitor it for questions to answer, and on failure first just try installing again). Don't actually configure or install VRPipe though.  
-`cd ~/software/src; git clone git://github.com/VertebrateResequencing/vr-pipe.git; cd vr-pipe;`  
+`cd $SRCDIR; git clone git://github.com/VertebrateResequencing/vr-pipe.git; cd vr-pipe;`  
 `git checkout master`  
 Repeat `perl Build.PL` and `sudo ./Build installdeps` until the former no longer suggests you run the latter and instead asks a configuration question; you can ctrl-c to quit Build.PL at that point without answering any questions. Some of the CPAN modules may not install even on repeated retries, in which case follow the advice in the README file on how to install the problematic ones. For example:  
 `sudo cpan`  
@@ -105,8 +109,25 @@ Repeat `perl Build.PL` and `sudo ./Build installdeps` until the former no longer
 `cpan> install JJNAPIORK/MooseX-Types-Parameterizable-0.07.tar.gz`  
 `cpan> q`  
 When all the dependencies have successfully installed, clean up the directory to be ready to use by the user of your AMI:  
-`./Build realclean`
+`./Build realclean`  
+Also set some environment variables which will help with other things later on.
+echo export 
 12. Optionally, install gitflow, which may come in handy should you decide to do any development.  
-`cd ~/software/src`  
+`cd $SRCDIR`  
 `wget --no-check-certificate -q -O - https://raw.github.com/nvie/gitflow/develop/contrib/gitflow-installer.sh | sudo bash`  
 `sudo chown -R ec2-user:ec2-user gitflow`
+13. Optionally, install whatever 3rd-party software you're most likely to use in your VRPipe pipelines, eg. some of the bioinformatics software we used for the 1000 genomes project and similar sequencing projects.  
+fastqcheck:  
+`cd $SRCDIR`  
+`git clone git://github.com/VertebrateResequencing/fastqcheck.git; cd fastqcheck`  
+`gcc -std=c99 readseq.c fastqcheck.c -o fastqcheck -lm`  
+`sudo cp fastqcheck /usr/local/bin/`  
+samtools:  
+`cd $SRCDIR`  
+`git clone git://github.com/samtools/samtools.git; cd samtools`  
+`nano Makefile` and edit the CFLAGS line by appending `-fPIC -m64` before using `ctrl-x, y, return` to save  
+`make`  
+`sudo cp samtools bcftools/bcftools misc/bamcheck misc/plot-bamcheck /usr/local/bin/`  
+`echo export SAMTOOLS=\$SRCDIR/samtools >> ~/.bash_profile`  
+bwa:
+`cd $SRCDIR`  
