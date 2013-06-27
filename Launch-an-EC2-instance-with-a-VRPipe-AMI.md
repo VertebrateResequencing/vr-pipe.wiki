@@ -87,7 +87,7 @@ If it reported that some of the modules failed to install, just try again (they 
 `cpan> install Bundle::CPAN`  
 `cpan> q`
 8. Install the more problematic CPAN modules that VRPipe requires using your OS package management system.  
-`sudo yum install -y perl-XML-LibXSLT perl-Devel-Cover`
+`sudo yum install -y perl-XML-LibXSLT perl-Devel-Cover perl-XML-Parser`
 9. Create an area you can download and install software that isn't in your OS's package management system. Add this location to environment variables for ease of use. The shell login script will be arranged in such a way that the software directory can be moved to a shared filesystem where another shell login script will be sourced, allowing changes to software and environment variables without having to alter the AMI.  
 `cd; mkdir software; cd software`  
 `echo "if [ -f /shared/software/.profile ]; then . /shared/software/.profile; fi" >> ~/.bash_profile`  
@@ -115,18 +115,21 @@ Repeat `perl Build.PL` and `sudo ./Build installdeps` until the former no longer
 When all the dependencies have successfully installed, clean up the directory to be ready to use by the user of your AMI:  
 `./Build realclean`  
 Carry out some additional recommended setup for VRPipe:
-`mkdir ~/.Inline; echo export PERL_INLINE_DIRECTORY=\$HOME/.Inline >> ~/.bash_profile`
-12. Now that all the basic CPAN dependencies have been installed as root, set up local::lib to make it easy to subsequently install CPAN modules to $SOFTWAREDIR without root privileges.  
+`mkdir ~/.Inline; echo export PERL_INLINE_DIRECTORY=\$HOME/.Inline >> ~/.bash_profile`  
+For use with the ec2 or sge_ec2 schedulers, VRPipe has an unadvertised dependency of VM::EC2, so install that manually:  
+`sudo cpan VM::EC2`
+12. Now that all the basic CPAN dependencies have been installed as root, set up local::lib to make it easy to subsequently install CPAN modules to $SOFTWAREDIR without root privileges. Also install cpan minus to make life even easier.  
 `sudo cpan local::lib`  
 `echo export PERL_LOCAL_LIB_ROOT=\$SOFTWAREDIR >> ~/.bash_profile`  
 `echo export PERL_MB_OPT=\"--install_base \$SOFTWAREDIR\" >> ~/.bash_profile`  
 `echo export PERL_MM_OPT=\"INSTALL_BASE=\$SOFTWAREDIR\" >> ~/.bash_profile`  
-`source ~/.bash_profile`
+`source ~/.bash_profile`  
+`curl -L http://cpanmin.us | perl - App::cpanminus`
 13. Optionally, install gitflow, which may come in handy should you decide to do any development.  
 `cd $SRCDIR`  
 `wget --no-check-certificate -q -O - https://raw.github.com/nvie/gitflow/develop/contrib/gitflow-installer.sh | sudo bash`  
 `sudo chown -R ec2-user:ec2-user gitflow`
-14. Optionally, install whatever 3rd-party software you're most likely to use in your VRPipe pipelines, eg. some of the bioinformatics software we used for the 1000 genomes project and similar sequencing projects.  
+14. Optionally, install whatever 3rd-party software you're most likely to use in your VRPipe pipelines, eg. some of the bioinformatics software we used for the 1000 genomes project and similar sequencing projects. When the version of software used in a pipeline could matter, it is installed with the version number in the executable name, with a symlink pointing to the latest version for convenience outside of VRPipe.  
 fastqcheck:  
 `cd $SRCDIR`  
 `git clone git://github.com/VertebrateResequencing/fastqcheck.git; cd fastqcheck`  
@@ -136,8 +139,18 @@ samtools:
 `cd $SRCDIR`  
 `git clone git://github.com/samtools/samtools.git; cd samtools`  
 `nano Makefile` and edit the CFLAGS line by appending `-fPIC -m64` before using `ctrl-x, y, return` to save  
-`make`  
-`cp samtools bcftools/bcftools misc/bamcheck misc/plot-bamcheck $LOCALBIN/`  
+`make git-stamp`  
+`cp samtools $LOCALBIN/samtools-0.1.19-44-g133e01b; ln -s $LOCALBIN/samtools-0.1.19-44-g133e01b $LOCALBIN/samtools`  
+`cp bcftools/bcftools $LOCALBIN/bcftools-0.1.19-44-g133e01b; ln -s $LOCALBIN/bcftools-0.1.19-44-g133e01b $LOCALBIN/bcftools`  
+`cp misc/bamcheck misc/plot-bamcheck $LOCALBIN/`  
 `echo export SAMTOOLS=\$SRCDIR/samtools >> ~/.bash_profile`  
-bwa:
+bwa:  
 `cd $SRCDIR`  
+`git clone git clone https://github.com/lh3/bwa.git; cd bwa`  
+`git checkout 0.5.9` (0.5.9-r16 was used for the 1000 genomes project)  
+`make`  
+`cp bwa $LOCALBIN/bwa-0.5.9-r16`  
+`make clean`  
+`git checkout master`  
+`make`  
+`cp bwa $LOCALBIN/bwa-0.7.5a-r405; ln -s $LOCALBIN/bwa-0.7.5a-r405 $LOCALBIN/bwa`  
