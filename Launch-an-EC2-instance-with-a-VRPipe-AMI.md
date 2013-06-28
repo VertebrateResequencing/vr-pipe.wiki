@@ -129,8 +129,24 @@ For use with the ec2 or sge_ec2 schedulers, VRPipe has an unadvertised dependenc
 `echo export PERL_MM_OPT=\"INSTALL_BASE=\$SOFTWAREDIR\" >> ~/.bash_profile`  
 `source ~/.bash_profile`  
 `curl -L http://cpanmin.us | perl - App::cpanminus`
-13. Make available (but don't configure) SGE and Gluster, which will most likely be used.  
-`foo`
+13. Make available (but don't configure) SGE and Gluster, which are recommended for large-scale production use of VRPipe.  
+**SGE**:  
+`cd $SRCDIR; mkdir sge; cd sge`  
+`wget http://arc.liv.ac.uk/downloads/SGE/releases/8.1.3/gridengine-8.1.3-1.el5.x86_64.rpm`  
+`wget http://arc.liv.ac.uk/downloads/SGE/releases/8.1.3/gridengine-execd-8.1.3-1.el5.x86_64.rpm`  
+`wget http://arc.liv.ac.uk/downloads/SGE/releases/8.1.3/gridengine-qmaster-8.1.3-1.el5.x86_64.rpm`  
+`wget http://arc.liv.ac.uk/downloads/SGE/releases/8.1.3/gridengine-qmon-8.1.3-1.el5.x86_64.rpm`  
+`sudo yum -y install *.rpm`  
+`echo export SGE_ROOT=/opt/sge/ >> ~/.bash_profile`  
+**Gluster**:  
+`cd $SRCDIR; mkdir gluster; cd gluster`  
+`wget http://download.gluster.org/pub/gluster/glusterfs/LATEST/RHEL/epel-6/x86_64/glusterfs-3.3.1-1.el6.x86_64.rpm`  
+`wget http://download.gluster.org/pub/gluster/glusterfs/LATEST/RHEL/epel-6/x86_64/glusterfs-fuse-3.3.1-1.el6.x86_64.rpm`  
+`wget http://download.gluster.org/pub/gluster/glusterfs/LATEST/RHEL/epel-6/x86_64/glusterfs-geo-replication-3.3.1-1.el6.x86_64.rpm`  
+`wget http://download.gluster.org/pub/gluster/glusterfs/LATEST/RHEL/epel-6/x86_64/glusterfs-server-3.3.1-1.el6.x86_64.rpm`  
+`sudo yum install -y *.rpm`  
+`sudo yum install -y xfsprogs fuse fuse-libs`  
+`sudo mkdir /shared; sudo chown ec2-user:ec2-user /shared`
 14. Optionally, install gitflow, which may come in handy should you decide to do any development.  
 `cd $SRCDIR`  
 `wget --no-check-certificate -q -O - https://raw.github.com/nvie/gitflow/develop/contrib/gitflow-installer.sh | sudo bash`  
