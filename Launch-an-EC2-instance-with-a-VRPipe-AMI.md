@@ -70,7 +70,8 @@ Hit return 3 times to accept the defaults, then:
 If you want to run your MySQL server on the same instance as the VRPipe server (not recommended; instead you could use RDS), also install that as well:  
 `sudo yum install -y mysql-server`
 6. Install some libraries that are needed by one or more of the 3rd party software that VRPipe is commonly used with. Also install git to allow downloading, updating and possible development of some software, including VRPipe itself. Finally, we also install java 1.7 and ant for 3rd party software that needs it.  
-`sudo yum install -y zlib-devel libxslt-devel ncurses ncurses-devel git java-1.7.0-openjdk java-1.7.0-openjdk-devel ant`
+`sudo yum install -y zlib-devel libxslt-devel ncurses ncurses-devel git java-1.7.0-openjdk java-1.7.0-openjdk-devel ant`  
+`sudo /usr/sbin/alternatives --config java` (and enter the number corresponding to 1.7)
 7. Install cpan so that VRPipe can later get its own CPAN dependencies. Also use cpan to update itself and install widely-used essential CPAN modules. Note that some modules ask a question during their installation process, so you will have to monitor the procedure and occasionally hit return to accept the default answer.
 `sudo yum install -y perl-CPAN`  
 `sudo cpan`  
@@ -103,7 +104,10 @@ If it reported that some of the modules failed to install, just try again (they 
 `tar -xzf redis-2.6.14.tar.gz`  
 `cd redis-2.6.14`  
 `make`  
-`cp src/redis-server src/redis-cli $LOCALBIN/`
+`cp src/redis-server src/redis-cli $LOCALBIN/`  
+The number of connections you can make to the redis server is determined by the number of file descriptors allowed, so increase this in the OS:  
+`sudo perl -e 'open($fh, ">>", "/etc/security/limits.conf"); print $fh qq[* hard nofile 131072\n* soft nofile 131072\n]'`  
+(to confirm this worked, log out and back in an back in again and run `ulimit -n`, which should print 131072)
 11. Use git to download the latest version of VRPipe, and make sure it is the stable version. Then install its CPAN dependencies (as with the previous CPAN module installations, you will have to monitor it for questions to answer, and on failure first just try installing again). Don't actually configure or install VRPipe though.  
 `cd $SRCDIR; git clone git://github.com/VertebrateResequencing/vr-pipe.git; cd vr-pipe;`  
 `git checkout master`  
@@ -130,12 +134,12 @@ For use with the ec2 or sge_ec2 schedulers, VRPipe has an unadvertised dependenc
 `wget --no-check-certificate -q -O - https://raw.github.com/nvie/gitflow/develop/contrib/gitflow-installer.sh | sudo bash`  
 `sudo chown -R ec2-user:ec2-user gitflow`
 14. Optionally, install whatever 3rd-party software you're most likely to use in your VRPipe pipelines, eg. some of the bioinformatics software we used for the 1000 genomes project and similar sequencing projects. When the version of software used in a pipeline could matter, it is installed with the version number in the executable name, with a symlink pointing to the latest version for convenience outside of VRPipe.  
-fastqcheck:  
+**fastqcheck**:  
 `cd $SRCDIR`  
 `git clone git://github.com/VertebrateResequencing/fastqcheck.git; cd fastqcheck`  
 `gcc -std=c99 readseq.c fastqcheck.c -o fastqcheck -lm`  
 `cp fastqcheck $LOCALBIN/`  
-samtools:  
+**samtools**:  
 `cd $SRCDIR`  
 `git clone git://github.com/samtools/samtools.git; cd samtools`  
 `nano Makefile` and edit the CFLAGS line by appending `-fPIC -m64` before using `ctrl-x, y, return` to save  
@@ -144,7 +148,7 @@ samtools:
 `cp bcftools/bcftools $LOCALBIN/bcftools-0.1.19-44-g133e01b; ln -s $LOCALBIN/bcftools-0.1.19-44-g133e01b $LOCALBIN/bcftools`  
 `cp misc/bamcheck misc/plot-bamcheck $LOCALBIN/`  
 `echo export SAMTOOLS=\$SRCDIR/samtools >> ~/.bash_profile`  
-bwa:  
+**bwa**:  
 `cd $SRCDIR`  
 `git clone git clone https://github.com/lh3/bwa.git; cd bwa`  
 `git checkout 0.5.9` (0.5.9-r16 was used for the 1000 genomes project)  
@@ -154,6 +158,18 @@ bwa:
 `git checkout master`  
 `make`  
 `cp bwa $LOCALBIN/bwa-0.7.5a-r405; ln -s $LOCALBIN/bwa-0.7.5a-r405 $LOCALBIN/bwa`  
-gatk (only do this if your AMI will remain private and you are an academic non-profit):  
+**gatk**:  
 `cd $SRCDIR`  
 `git clone https://github.com/broadgsa/gatk-protected.git; cd gatk-protected`  
+`git checkout 1.2` (the version used for the 1000 genomes project)  
+`ant`  
+`cp -r dist $LOCALBIN/gatk-1.2; cp LICENSE $LOCALBIN/gatk-1.2`  
+`echo export GATK=\$LOCALBIN/gatk-1.2 >> ~/.bash_profile`  
+`ant clean`  
+If your AMI will remain private and you are an academic non-profit, you can also install the latest version of gatk (otherwise do `cd ..; rm -fr gatk-protected`):  
+`git checkout master; ant`  
+`java -jar dist/GenomeAnalysisTK.jar --help` (to confirm it worked and find out the version)  
+`cp -r dist $LOCALBIN/gatk-2.6-4-g3e5ff60`  
+`echo export GATK2=\$LOCALBIN/gatk-2.6-4-g3e5ff60 >> ~/.bash_profile`  
+`ant clean`  
+**picard**:  
