@@ -12,11 +12,11 @@ When launching a new EC2 instance you can either use an existing VRPipe AMI (one
 ![click the "Launch Instance" button](imgs/guides/aws/ec2_launch_button.png)
 4. In the wizard that pops up, choose the Classic Wizard and click the Continue button.
 ![choose the Classic Wizard](imgs/guides/aws/ec2_launch_wizard_1.png)
-5. If using our public AMI (recommended to start with), select the "Community AMIs" tab, search for vrpipe, and select it from the list:
+5. If using our public AMI (recommended to start with), select the "Community AMIs" tab, search for vrpipe, and select it from the list:  
 ![find our AMI in the Community tab](imgs/guides/aws/ec2_launch_wizard_2a.png)  
-If using your own AMI, select the "My AMIs" tab and pick it from the list:
+If using your own AMI, select the "My AMIs" tab and pick it from the list:  
 ![find your AMI in the My AMIs tab](imgs/guides/aws/ec2_launch_wizard_2b.png)  
-If you want to create your own AMI, start by basing it on an existing AMI such as one of those listed in the "Quick Start" tab:
+If you want to create your own AMI, start by basing it on an existing AMI such as one of those listed in the "Quick Start" tab (note, using an Amazon Linux AMI is strongly recommended, since it sets some things up that are not covered in the "Creating a VRPipe AMI" section below):  
 ![pick a base OS AMI from the quick start tab](imgs/guides/aws/ec2_launch_wizard_2c.png)
 6. Choose the number and type of instance. The type determines the performance of the machine, as explained in the drop-down menu. Make sure that if you have other instances you place this new instance into the same subnet or availability zone as them.
 ![choose the number and type of instance](imgs/guides/aws/ec2_launch_wizard_3.png)
@@ -211,3 +211,17 @@ If your AMI will remain private and you are an academic non-profit, you can also
 `sudo yum install -y gcc-gfortran gcc-c++ readline-devel`  
 `./configure --prefix=$SOFTWAREDIR --enable-R-shlib --with-x=no`  
 `make && make install`  
+16. If this AMI will be made public, clean things up so it is secure:  
+`sudo su`  
+`find /root/.*history /home/*/.*history -exec rm -f {} \;`  
+`find / -name "authorized_keys" -exec rm -f {} \;`  
+`exit`
+17. Go to the instance pane of your EC2 management console, select your instance, click the Actions button to open its menu, then click "Create Image (EBS AMI)".
+![use actions menu to create image](imgs/guides/aws/ami_create_image.png)
+18. In the Create Image wizard, provide a name and description and click "Yes, Create". (Doing this will log you out of your instance, after which you won't be able to log back in if you deleted authorized_keys - you have been warned.)  
+![fill out the create image wizard](imgs/guides/aws/ami_create_wizard.png)
+19. Visit your AMIs pane and wait for the process to complete.
+![wait for the ami to be made](imgs/guides/aws/ami_create_wait.png)
+20. If you deleted authorized_keys you can no longer log into the instance you launched to create this AMI, so terminate it.  
+![terminate the unusable instance](imgs/guides/aws/ec2_terminate_instance.png)
+21. You can now launch an instance with your AMI either from the AMIs pane using the "Launch" button, or by selecting it in the EC2 launch wizard. If you would like to make your AMI public (should not be necessary), that is beyond the scope of this guide. See [this Amazon guide](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AESDG-chapter-sharingamis.html) instead.
