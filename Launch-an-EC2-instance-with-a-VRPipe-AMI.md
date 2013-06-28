@@ -129,11 +129,13 @@ For use with the ec2 or sge_ec2 schedulers, VRPipe has an unadvertised dependenc
 `echo export PERL_MM_OPT=\"INSTALL_BASE=\$SOFTWAREDIR\" >> ~/.bash_profile`  
 `source ~/.bash_profile`  
 `curl -L http://cpanmin.us | perl - App::cpanminus`
-13. Optionally, install gitflow, which may come in handy should you decide to do any development.  
+13. Make available (but don't configure) SGE and Gluster, which will most likely be used.  
+`foo`
+14. Optionally, install gitflow, which may come in handy should you decide to do any development.  
 `cd $SRCDIR`  
 `wget --no-check-certificate -q -O - https://raw.github.com/nvie/gitflow/develop/contrib/gitflow-installer.sh | sudo bash`  
 `sudo chown -R ec2-user:ec2-user gitflow`
-14. Optionally, install whatever 3rd-party software you're most likely to use in your VRPipe pipelines, eg. some of the bioinformatics software we used for the 1000 genomes project and similar sequencing projects. When the version of software used in a pipeline could matter, it is installed with the version number in the executable name, with a symlink pointing to the latest version for convenience outside of VRPipe.  
+15. Optionally, install whatever 3rd-party software you're most likely to use in your VRPipe pipelines, eg. some of the bioinformatics software we used for the 1000 genomes project and similar sequencing projects. When the version of software used in a pipeline could matter, it is installed with the version number in the executable name, with a symlink pointing to the latest version for convenience outside of VRPipe.  
 **fastqcheck**:  
 `cd $SRCDIR`  
 `git clone git://github.com/VertebrateResequencing/fastqcheck.git; cd fastqcheck`  
@@ -164,12 +166,32 @@ For use with the ec2 or sge_ec2 schedulers, VRPipe has an unadvertised dependenc
 `git checkout 1.2` (the version used for the 1000 genomes project)  
 `ant`  
 `cp -r dist $LOCALBIN/gatk-1.2; cp LICENSE $LOCALBIN/gatk-1.2`  
-`echo export GATK=\$LOCALBIN/gatk-1.2 >> ~/.bash_profile`  
+`ln -s $LOCALBIN/gatk-1.2 $LOCALBIN/gatk`  
+`echo export GATK=\$LOCALBIN/gatk >> ~/.bash_profile`  
 `ant clean`  
 If your AMI will remain private and you are an academic non-profit, you can also install the latest version of gatk (otherwise do `cd ..; rm -fr gatk-protected`):  
 `git checkout master; ant`  
 `java -jar dist/GenomeAnalysisTK.jar --help` (to confirm it worked and find out the version)  
 `cp -r dist $LOCALBIN/gatk-2.6-4-g3e5ff60`  
-`echo export GATK2=\$LOCALBIN/gatk-2.6-4-g3e5ff60 >> ~/.bash_profile`  
+`ln -s $LOCALBIN/gatk-2.6-4-g3e5ff60 $LOCALBIN/gatk2`  
+`echo export GATK2=\$LOCALBIN/gatk2 >> ~/.bash_profile`  
 `ant clean`  
 **picard**:  
+`cd $SRCDIR`  
+(if you want it, first get the version used for the 1000 genomes project)  
+`wget http://downloads.sourceforge.net/project/picard/picard-tools/1.53/picard-tools-1.53.zip`   
+`unzip picard-tools-1.53.zip`  
+`mv picard-tools-1.53 $LOCALBIN/`  
+(now get the latest version)  
+`wget http://downloads.sourceforge.net/project/picard/picard-tools/1.93/picard-tools-1.93.zip`  
+`unzip picard-tools-1.93.zip`  
+`rm snappy-java-1.0.3-rc3.jar`  
+`mv picard-tools-1.93 $LOCALBIN/; ln -s $LOCALBIN/picard-tools-1.93 $LOCALBIN/picard-tools`  
+`echo export PICARD=\$LOCALBIN/picard-tools >> ~/.bash_profile`  
+**R**:  
+`cd $SRCDIR`  
+`wget http://cran.r-project.org/src/base/R-3/R-3.0.1.tar.gz`  
+`tar -xzf R-3.0.1.tar.gz; cd R-3.0.1`  
+`sudo yum install -y gcc-gfortran gcc-c++ readline-devel`  
+`./configure --prefix=$SOFTWAREDIR --enable-R-shlib --with-x=no`  
+`make && make install`  
