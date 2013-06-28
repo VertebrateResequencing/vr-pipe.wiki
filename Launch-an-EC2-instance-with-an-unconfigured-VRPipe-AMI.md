@@ -211,16 +211,4 @@ If your AMI will remain private and you are an academic non-profit, you can also
 `sudo yum install -y gcc-gfortran gcc-c++ readline-devel`  
 `./configure --prefix=$SOFTWAREDIR --enable-R-shlib --with-x=no`  
 `make && make install`  
-16. If this AMI will be made public, clean things up so it is secure:  
-`sudo su`  
-`find /root/.*history /home/*/.*history -exec rm -f {} \;`  
-`find / -name "authorized_keys" -exec rm -f {} \;`  
-`exit`
-17. Go to the instance pane of your EC2 management console, select your instance, click the Actions button to open its menu, then click "Create Image (EBS AMI)".
-![use actions menu to create image](imgs/guides/aws/ami_create_image.png)
-18. In the Create Image wizard, provide a name and description and click "Yes, Create". (Doing this will log you out of your instance, after which you won't be able to log back in if you deleted authorized_keys - you have been warned.)  
-![fill out the create image wizard](imgs/guides/aws/ami_create_wizard.png)
-19. Visit your AMIs pane and wait for the process to complete.
-![wait for the ami to be made](imgs/guides/aws/ami_create_wait.png)
-20. If you deleted authorized_keys you can no longer log into the instance you launched to create this AMI, so [[terminate it|Terminate an EC2 instance]].
-21. You can now launch an instance with your AMI either from the AMIs pane using the "Launch" button, or by selecting it in the EC2 launch wizard. If you would like to make your AMI public (should not be necessary), that is beyond the scope of this guide. See [this Amazon guide](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AESDG-chapter-sharingamis.html) instead.
+16. Now that everything you need is installed, go ahead and [[create the AMI|Create an AMI]]
