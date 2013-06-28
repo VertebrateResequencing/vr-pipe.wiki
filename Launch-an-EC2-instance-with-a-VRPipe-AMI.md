@@ -69,7 +69,7 @@ Hit return 3 times to accept the defaults, then:
 `sudo yum install -y mysql perl-DBD-MySQL`  
 If you want to run your MySQL server on the same instance as the VRPipe server (not recommended; instead you could use RDS), also install that as well:  
 `sudo yum install -y mysql-server`
-6. Install some libraries that are needed by one or more of the 3rd party software that VRPipe is commonly used with. Also install git to allow downloading, updating and possible development of some software, including VRPipe itself. Finally, we also install java 1.7 and ant for 3rd party software that needs it.  
+6. Install some libraries that are needed by one or more of the 3rd party software that VRPipe is commonly used with. Also install git to allow downloading, updating and possible development of some software, including VRPipe itself. Finally, also install java 1.7 and ant for 3rd party software that needs it.  
 `sudo yum install -y zlib-devel libxslt-devel ncurses ncurses-devel git java-1.7.0-openjdk java-1.7.0-openjdk-devel ant`  
 `sudo /usr/sbin/alternatives --config java` (and enter the number corresponding to 1.7)
 7. Install cpan so that VRPipe can later get its own CPAN dependencies. Also use cpan to update itself and install widely-used essential CPAN modules. Note that some modules ask a question during their installation process, so you will have to monitor the procedure and occasionally hit return to accept the default answer.
@@ -222,6 +222,5 @@ If your AMI will remain private and you are an academic non-profit, you can also
 ![fill out the create image wizard](imgs/guides/aws/ami_create_wizard.png)
 19. Visit your AMIs pane and wait for the process to complete.
 ![wait for the ami to be made](imgs/guides/aws/ami_create_wait.png)
-20. If you deleted authorized_keys you can no longer log into the instance you launched to create this AMI, so terminate it.  
-![terminate the unusable instance](imgs/guides/aws/ec2_terminate_instance.png)
+20. If you deleted authorized_keys you can no longer log into the instance you launched to create this AMI, so [[terminate it|Terminate an EC2 instance]].
 21. You can now launch an instance with your AMI either from the AMIs pane using the "Launch" button, or by selecting it in the EC2 launch wizard. If you would like to make your AMI public (should not be necessary), that is beyond the scope of this guide. See [this Amazon guide](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AESDG-chapter-sharingamis.html) instead.
