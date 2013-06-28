@@ -1,6 +1,7 @@
 An AMI, or Amazon Machine Image, is essentially the contents of a computer's boot drive, containing the Operating System, installed software, and special things that make it bootable. You need one to launch a new EC2 instance. When you have a running EC2 instance you can create your own AMI based on the current state of that instance. You might do this after installing some software or changing some configuration, for example, so that the next time you launch an EC2 instance you won't have to install that software again.
 
 Assuming you're logged into a running EC2 instance:
+
 1. If this AMI will be made public, clean things up so it is secure:  
 `sudo su`  
 `find /root/.*history /home/*/.*history -exec rm -f {} \;`  
