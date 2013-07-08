@@ -67,7 +67,7 @@ Hit return 3 times to accept the defaults, then:
 `sudo yum -y install gcc make`
 5. Install the MySQL client and Perl interface if you plan on using that (strongly recommended).  
 `sudo yum install -y mysql perl-DBD-MySQL`  
-If you want to run your MySQL server on the same instance as the VRPipe server (not recommended; instead you could use RDS), also install that as well:  
+If you want to run your MySQL server on the same instance as the VRPipe server (not recommended, and you'll have to know how to administer it yourself; instead it is recommended that you [[use RDS|Set up RDS]]), also install that as well:  
 `sudo yum install -y mysql-server`
 6. Install some libraries that are needed by one or more of the 3rd party software that VRPipe is commonly used with. Also install git to allow downloading, updating and possible development of some software, including VRPipe itself. Finally, also install java 1.7 and ant for 3rd party software that needs it.  
 `sudo yum install -y zlib-devel libxslt-devel ncurses ncurses-devel git java-1.7.0-openjdk java-1.7.0-openjdk-devel ant`  
