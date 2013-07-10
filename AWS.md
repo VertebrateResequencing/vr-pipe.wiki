@@ -62,7 +62,7 @@ Now you can transfer some input data to your shared filesystem and then [[use VR
 
 ### Non-interactive SSH
 
-* alter .ssh/ ...
+* [[Non-interactive SSH]] (not VRPipe-specific)
 
 ### Install SGE
 
