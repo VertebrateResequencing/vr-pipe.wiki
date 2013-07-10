@@ -28,7 +28,7 @@ If it reported that some of the modules failed to install, just try again (they 
 `cpan> q`
 5. Install the more problematic CPAN modules that VRPipe requires using your OS package management system.  
 `sudo yum install -y perl-XML-LibXSLT perl-Devel-Cover perl-XML-Parser`
-6. Create an area you can download and install software that isn't in your OS's package management system. Add this location to environment variables for ease of use. If you're creating an Amazon AMI you can arrange the shell login script such that the software directory can be moved to a shared filesystem where another shell login script will be sourced, allowing changes to software and environment variables without having to alter the AMI. (If you're not making an Amazon AMI, alter the suggested shell login script changes to taste.)  
+6. Create an area you can download and install software that isn't in your OS's package management system. Add this location to environment variables for ease of use. If you're creating an Amazon AMI you can arrange the shell login script such that the software directory can be moved to a shared filesystem where another shell login script will be sourced, allowing changes to software and environment variables without having to alter the AMI. (If you're not making an Amazon AMI, alter the suggested shell login script changes to taste; however the software area **must** be on a shared filesystem that is visible to all nodes in your cluster.)  
 `cd; mkdir software; cd software`  
 `echo "if [ -f /shared/software/.profile ]; then . /shared/software/.profile; fi" >> ~/.bash_profile`  
 `perl -MCwd -e 'print q[if [ -z "$SOFTWAREDIR" ]; then export SOFTWAREDIR=], cwd, "; fi\n";' >> ~/.bash_profile`  
