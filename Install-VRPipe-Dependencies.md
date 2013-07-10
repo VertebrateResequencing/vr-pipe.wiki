@@ -55,7 +55,7 @@ Repeat `perl Build.PL` and `sudo ./Build installdeps` until the former no longer
 `cpan> force install Inline::Filters`  
 `cpan> install JJNAPIORK/MooseX-Types-Parameterizable-0.07.tar.gz`  
 `cpan> q`  
-When all the dependencies have successfully installed, clean up the directory to be ready to use by the user of your AMI:  
+When all the dependencies have successfully installed, clean up the directory to be ready to configure later on:  
 `./Build realclean`  
 Carry out some additional recommended setup for VRPipe:
 `mkdir ~/.Inline; echo export PERL_INLINE_DIRECTORY=\$HOME/.Inline >> ~/.bash_profile`  
