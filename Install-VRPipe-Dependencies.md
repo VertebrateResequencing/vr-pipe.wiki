@@ -106,7 +106,7 @@ For use with the ec2 or sge_ec2 schedulers, VRPipe has an unadvertised dependenc
 `ln -s $LOCALBIN/gatk-1.2 $LOCALBIN/gatk`  
 `echo export GATK=\$LOCALBIN/gatk >> ~/.bash_profile`  
 `ant clean`  
-If your AMI will remain private and you are an academic non-profit, you can also install the latest version of gatk (otherwise do `cd ..; rm -fr gatk-protected`):  
+If you are an academic non-profit (and if you are creating an AMI it will remain private), you can also install the latest version of gatk (otherwise do `cd ..; rm -fr gatk-protected`):  
 `git checkout master; ant`  
 `java -jar dist/GenomeAnalysisTK.jar --help` (to confirm it worked and find out the version)  
 `cp -r dist $LOCALBIN/gatk-2.6-4-g3e5ff60`  
