@@ -73,4 +73,4 @@ Having followed the previous 11 steps, you should now have a terminal where you 
 `sudo yum install -y *.rpm`  
 `sudo yum install -y xfsprogs fuse fuse-libs`  
 `sudo mkdir /shared; sudo chown ec2-user:ec2-user /shared`
-7. Now that everything you need is installed, go ahead and [[create the AMI|Create an AMI]]
+7. Now that everything you need is installed, go ahead and [[create the AMI|Create an AMI]].
