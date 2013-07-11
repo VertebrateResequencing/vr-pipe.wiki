@@ -22,9 +22,9 @@ In this situation most of the special requirements do not apply and you only nee
 
 Assuming you're on an EC2 instance with an unconfigured VRPipe AMI you:
 
-1. [[Use RDS|Set up RDS]] (not VRPipe-specific, optional but recommended) or do nothing if using SQLite or a locally installed MySQL
-2. [[Configure VRPipe]] using the database details from step 1 or using SQLite, and the "local" scheduler (not AWS-specific)
-3. [[Install VRPipe]]  (not AWS-specific)
+1. [[Set up RDS]] (not VRPipe-specific, optional but recommended) or alternatively, if using SQLite or a locally installed MySQL, do skip this step.
+2. [[Configure VRPipe]] using the database details from step 1 or by using SQLite, and the "local" scheduler (not AWS-specific)
+3. [[Install VRPipe]] (not AWS-specific)
 4. [[Create an AMI]] (not VRPipe-specific) of your running instance with a new name like 'my_single_instance_configured_vrpipe', so that if this one gets terminated you can immediately launch another instance that restores you to the point where you had completed steps 1-3.
 
 Now you can transfer some input data to eg. the home directory on the launched instance and then [[use VRPipe normally|BasicUsage]]. Just be careful to transfer any result files somewhere else before terminating the instance, or your data will be lost.
@@ -62,7 +62,7 @@ Now you can transfer some input data to your shared filesystem and then [[use VR
 
 ### Non-interactive SSH
 
-* [[Non-interactive SSH]] (not VRPipe-specific)
+* [[Alter your SSH configuration|Non-interactive SSH]] (not VRPipe-specific)
 
 ### Install SGE
 
