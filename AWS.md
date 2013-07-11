@@ -22,7 +22,7 @@ In this situation most of the special requirements do not apply and you only nee
 
 Assuming you're on an EC2 instance with an unconfigured VRPipe AMI you:
 
-1. [[Set up RDS]] (not VRPipe-specific, optional but recommended) or alternatively, if using SQLite or a locally installed MySQL, do skip this step.
+1. [[Set up RDS]] (not VRPipe-specific, optional but recommended) or alternatively, if using SQLite or a locally installed MySQL, skip this step.
 2. [[Configure VRPipe]] using the database details from step 1 or by using SQLite, and the "local" scheduler (not AWS-specific)
 3. [[Install VRPipe]] (not AWS-specific)
 4. [[Create an AMI]] (not VRPipe-specific) of your running instance with a new name like 'my_single_instance_configured_vrpipe', so that if this one gets terminated you can immediately launch another instance that restores you to the point where you had completed steps 1-3.
