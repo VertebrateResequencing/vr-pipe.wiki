@@ -6,6 +6,8 @@ Another time you may need to configure VRPipe is when you upgrade to a new versi
 
 Before starting you should already have completed the [[Install VRPipe Dependencies]] guide. Some example command lines given below assume you are using our public unconfigured VRPipe AMI on an Amazon EC2 instance; adjust them (eg. change directory and file locations) as appropriate for your working environment.
 
+0. (optional) Create a directory where various VRPipe-related things will go, that you can use as the parent directory of some of the answers you will answer later:  
+`mkdir $SOFTWAREDIR/VRPipe`
 1. Go to the root directory of your clone of the VRPipe git repository (where the README file is).  
 `cd $SRCDIR/vr-pipe/`
 2. If you have used VRPipe in production before, note which version you're currently using:  
@@ -19,3 +21,28 @@ If you have used VRPipe in production before and so have a production database a
 # Build.PL questions
 When you run `perl Build.PL` in step 4 above you will be asked a series of questions. Most of them should be self-explanatory and easy to answer, but this section goes into detail to explain each of them and how best to answer them.
 
+> Passwords you enter will be encrypted; where should your encryption key be stored? (it is up to you to properly secure this file)
+
+Depending on your database type, you may need to enter a password in a subsequent question. Rather than store your database password in plain text in the SiteConfig.pm file, VRPipe will encrypt it with a key that will be saved to the file you answer with here. This file should be made readable by yourself and and anyone else that you want to be able to use your installation of VRPipe, but should not be readable by anyone else. For example, you could answer `/home/ec2-user/software/VRPipe/.siteconfig_key`, then after configuration is complete alter the permissions of that file (if it exists) as appropriate, eg. `chmod o-r /home/ec2-user/software/VRPipe/.siteconfig_key`.
+
+> Where should schema files be stored to enable schema upgrades?
+
+When you first create a production VRPipe database (after installation of VRPipe), the database schema is stored in a certain directory structure. If a future VRPipe upgrade involves a change to the database schema, a supplied script is able to use the files in that directory to figure out how to automatically upgrade your existing database to the new schema. So your answer to this question needs to be a directory that you will keep long-term; do not delete it! An example answer is `/home/ec2-user/software/VRPipe/schema_upgrades`.
+
+> What DBMS should be used for production?
+
+'DBMS' stands for 'DataBase Management System'. VRPipe is designed to be independent of the DBMS, potentially able to work with any that are supported by the perl module DBIx::Class, as long as a supporting VRPipe::Persistent::Converter:: module has been written. These are relatively trivial to write, though currently only ones for MySQL and SQLite have been written. Due to the heavy write concurrency from potentially thousands of different processes at once, it is not currently recommended you use SQLite as the DBMS for VRPipe. MySQL 5.5 is what we use and is the most well tested in production. SQLite is easier (and cheaper, in the cloud) to use and manage, though you'd have to arrange your own way of backing up the database file. It could be sufficient for small deployments of VRPipe, where only a few CPU cores are running jobs at any one time.
+
+Depending on the DBMS you choose, the next questions you are asked varies. With `sqlite`, you are just asked for the database 'name', and your answer should be the path to a file on disc, where the database will be stored, eg. `/home/ec2-user/software/VRPipe/database_production.sqlite`. Make sure this file is never deleted, or VRPipe will forget all the work it has done in the past, potentially leading to the repetition of work and the definite loss of many of VRPipe's most useful features.
+
+For other DBMSs (currently just `mysql`) you will be asked for the name, host, username and password needed to connect to the database. These are the same details you would normally need to interact with your database via a database client such as mysql or phpmyadmin et al. If you have everything except the name because you haven't yet created a database for VRPipe, call it something like `vrpipe_production` and then use your usual method to create an empty database with that name after completing configuration. Note that the user needs the permissions to create and drop database tables, in addition to all the usual permissions needed for reading and writing. In MySQL it may be most convenient if the user has 'SUPER' privileges, though for day-to-day running only `select,insert,update,delete,lock tables,execute,create temporary tables` are required (dropping and creating tables is needed by the vrpipe-db_deploy and vrpipe-db_upgrade scripts, which are only used after installing a new version of VRPipe).
+
+> What DBMS should be used for testing?
+
+The same notes apply as for for the production DBMS above. You should use the same DBMS for testing as you will use for production, so that the tests properly reflect how production will behave. However be certain that the database 'name' is different for testing, eg. with SQLite use `/home/ec2-user/software/VRPipe/database_testing.sqlite` and with MySQL use `vrpipe_testing`. Other details can be the same.
+
+When a test script starts it drops all tables so that it starts with a fresh VRPipe database. That is why you can't have the same database for production as you use for tests, and it would also cause problems if there are multiple people in your team running tests at the same time (eg. they're developing and testing 2 new pipelines). To solve this you could use an environment variable to specify the database name, eg. `ENV{vrpipe_testing_db}`. Now each person would include something like `export vrpipe_testing_db=vrpipe_testing_myusername` in their ~/.bash_profile. Ss long as a database with that name has been created, when they run tests VRPipe will connect to their own personal database and not interfere with what anyone else is doing.
+
+> What job scheduler should be used for production?
+
+The job scheduler
