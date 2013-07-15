@@ -4,7 +4,7 @@ Before VRPipe can be used it must be configured. This process tells VRPipe about
 
 Another time you may need to configure VRPipe is when you upgrade to a new version that has new options to set. The IMPORTANT_NOTES file in the VRPipe repository will point out if there are new options to consider. The procedure for updating your configuration is identical to the first-time configuration explained below, except that you will find your previous configuration choices already filled out as defaults, which you can keep by just hitting return.
 
-Before starting you should already have completed the [[Install VRPipe Dependencies]] guide and you should be able to do [[non-interactive SSH]]. Some example command lines given below assume you are using our public unconfigured VRPipe AMI on an Amazon EC2 instance; adjust them (eg. change directory and file locations) as appropriate for your working environment.
+Before starting you should already have completed the [[Install VRPipe Dependencies]] guide. Some example command lines given below assume you are using our public unconfigured VRPipe AMI on an Amazon EC2 instance; adjust them (eg. change directory and file locations) as appropriate for your working environment.
 
 1. Go to the root directory of your clone of the VRPipe git repository (where the README file is).  
 `cd $SRCDIR/vr-pipe/`
