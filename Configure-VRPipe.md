@@ -71,3 +71,41 @@ VRPipe stores various internal working files, including log and pid files, in th
 See the notes for the previous question. The testing directory should be different than the production directory, and if you will have multiple different people running tests at the same time, should be different for each person. This can be done with environment variables. eg. set the answer here to `ENV{vrpipe_testing_logging_directory}`. Now in your ~/.bash_profile put `export vrpipe_testing_logging_directory=/shared/software/VRPipe/testing_myusername`. If you're using the local scheduler by yourself you can just use a direct answer like `/home/ec2-user/software/VRPipe/testing`.
 
 > What port will the VRPipe interface be accessible on, when accessing your production database?
+
+VRPipe has both browser and cmd-line interfaces, which communicate with vrpipe-server via the port you specify here. The default port is randomly chosen for you, or you can pick a port that you know isn't used by anything else you run. `[hit return to accept the default]`
+
+> What port will the VRPipe interface be accessible on, when accessing your testing database?
+
+Like the previous question, only this interfaces you to your testing database. By default the port is 1 greater than the default production port. If you have multiple users and therefore multiple testing databases, use an environment variable for the answer, eg. `ENV{vrpipe_testing_interface_port}`. Now in your ~/.bash_profile put `export vrpipe_testing_interface_port=xxxxx`, where xxxxx is an unused port number unique to you.
+
+> What port should the production redis-server listen on?
+
+VRPipe launches a redis-server and connects to it on the port you specify here. The default port is 1 less than the default production interface port, or you can pick a port that you know isn't used by anything else you run. `[hit return to accept the default]`
+
+> What port should the testing redis-server listen on?
+
+As for the testing interface port, either use the default for single-user installations, or use an environment variable like `ENV{vrpipe_testing_redis_port}`.
+
+> When the VRPipe server runs, what should its file creation mask (umask) be?
+
+When VRPipe is up and running, all files created will be owned by the user that starts vrpipe-server, and file permissions will be based on that user's default file creation permissions. You can set the umask that will be used by setting it here. Eg. typically 0 would mean r/w by everyone, 2 would be like 0 but not writable by other, and 7 would be like 2 but unreadable by other.
+
+> When the VRPipe server runs, what user id should it run as?
+
+If vrpipe-server is run by root, it can switch the user that owns the daemonized server process to the user id you specify here. By default the user id is your current user id. If not initially run by root, this option has no effect. `[hit return to accept the default]`
+
+> When the VRPipe server needs to email users, what domain can be used to form valid email addresses with their usernames?
+
+When a user creates a setup with vrpipe-setup, it is associated with their unix user name. When certain events happen to that setup (eg. it completes), VRPipe will send them an email, assuming they have an email address corresponding to the their unix user name and the domain you supply here. So enter the email domain your users can be contacted on.
+
+> When the VRPipe server encounters problems, what user should be emailed?
+
+For certain problems that VRPipe encounters, it will email an administrative user. Enter their email username here. (If their email address was joe@test.com, you would have answered `test.com` for the previous question and just `joe` for this question.)
+
+> When VRPipe executes commands with exec(), what shell should be used?
+
+Typically you should just go with the default answer here, which will usually be `/bin/bash`. This question is asked because the default shell on Ubuntu is dash, which does not behave the way that Perl's exec() and VRPipe expects.
+
+> When VRPipe connects to a node to run a command, what shell script can be sourced to provide all the environment variables needed for VRPipe (and any needed 3rd party software) to function?
+
+Provide the absolute path to your shell login script, which must be readable from all nodes in the cluster. The default is probably correct.
