@@ -17,6 +17,10 @@ Before starting you should already have completed the [[Install VRPipe Dependenc
 If you have used VRPipe in production before and so have a production database already, be sure to follow all the upgrade advice given in the IMPORTANT_NOTES files, checking the instructions for all versions since the version you noted in step 2.
 4. Run the Build.PL script to generate (or update) your SiteConfig.pm configuration file. The script will interactively ask you a series of questions which you should answer in full; see the following section for advice on each question. Always provide absolute paths when asked for a directory or file. Before asking questions it may point out that you are missing some pre-requisite CPAN modules; install those first with `./Build installdeps` before continuing. If you have configured VRPipe before it will ask if you want to go through setup again; answer `y` if the IMPORTANT_NOTES indicated there are new questions to answers since your last version of VRPipe.  
 `perl Build.PL`
+5. Make sure your test database has been created. Eg. connect to your database using the mysql client and do `create database [name];`, where [name] is the name you configured during step 4 for your testing database.
+6. Test that VRPipe works with this configuration by running the test suite. Note, to successfully pass all the tests you need to be running on an instance with over 4GB of memory, eg. an m1.large.  
+`./Build test`  
+Currently there are 2 issues with the suite: the first time you ever run it against a new database it will throw up a big error and then fail on certain tests; just let it get as far as DataSource.t, kill it with ctrl-c and then try again. As part of the whole suite, the 
 
 # Build.PL questions
 When you run `perl Build.PL` in step 4 above you will be asked a series of questions. Most of them should be self-explanatory and easy to answer, but this section goes into detail to explain each of them and how best to answer them.
