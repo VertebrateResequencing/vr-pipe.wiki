@@ -4,26 +4,27 @@ Before VRPipe can be used it must be configured. This process tells VRPipe about
 
 Another time you may need to configure VRPipe is when you upgrade to a new version that has new options to set. The IMPORTANT_NOTES file in the VRPipe repository will point out if there are new options to consider. The procedure for updating your configuration is identical to the first-time configuration explained below, except that you will find your previous configuration choices already filled out as defaults, which you can keep by just hitting return.
 
-Before starting you should already have completed the [[Install VRPipe Dependencies]] guide. Some example command lines given below assume you are using our public unconfigured VRPipe AMI on an Amazon EC2 instance; adjust them (eg. change directory and file locations) as appropriate for your working environment. Note, to successfully pass all the tests in step 6 you need to be running on an instance with over 4GB of memory, eg. an m1.large.
+Before starting you should already have completed the [[Install VRPipe Dependencies]] guide. Some example command lines given below assume you are using our public unconfigured VRPipe AMI on an Amazon EC2 instance; adjust them (eg. change directory and file locations) as appropriate for your working environment.
 
-0. (optional) Create a directory where various VRPipe-related things will go, that you can use as the parent directory of some of the answers you will answer later:  
+1. (optional) Create a directory where various VRPipe-related things will go, that you can use as the parent directory of some of the answers you will answer later:  
 `mkdir $SOFTWAREDIR/VRPipe`
-1. Go to the root directory of your clone of the VRPipe git repository (where the README file is).  
+2. Go to the root directory of your clone of the VRPipe git repository (where the README file is).  
 `cd $SRCDIR/vr-pipe/`
-2. If you have used VRPipe in production before, note which version you're currently using:  
+3. If you have used VRPipe in production before, note which version you're currently using:  
 `grep dist_version Build.PL`
-3. Update to the latest stable version:  
+4. Update to the latest stable version:  
 `git checkout master; git pull`  
 If you have used VRPipe in production before and so have a production database already, be sure to follow all the upgrade advice given in the IMPORTANT_NOTES files, checking the instructions for all versions since the version you noted in step 2.
-4. Run the Build.PL script to generate (or update) your SiteConfig.pm configuration file. The script will interactively ask you a series of questions which you should answer in full; see the following section for advice on each question. Always provide absolute paths when asked for a directory or file. Before asking questions it may point out that you are missing some pre-requisite CPAN modules; install those first with `./Build installdeps` before continuing. If you have configured VRPipe before it will ask if you want to go through setup again; answer `y` if the IMPORTANT_NOTES indicated there are new questions to answers since your last version of VRPipe.  
+5. Run the Build.PL script to generate (or update) your SiteConfig.pm configuration file. The script will interactively ask you a series of questions which you should answer in full; see the following section for advice on each question. Always provide absolute paths when asked for a directory or file. Before asking questions it may point out that you are missing some pre-requisite CPAN modules; install those first with `./Build installdeps` before continuing. If you have configured VRPipe before it will ask if you want to go through setup again; answer `y` if the IMPORTANT_NOTES indicated there are new questions to answers since your last version of VRPipe.  
 `perl Build.PL`
-5. Make sure your test database has been created. Eg. connect to your database using the mysql client and do `create database [name];`, where [name] is the name you configured during step 4 for your testing database.
-6. Test that VRPipe works with this configuration by running the test suite.    
+6. Make sure your test database has been created. Eg. connect to your database using the mysql client and do `create database [name];`, where [name] is the name you configured during step 4 for your testing database.
+7. [[Enable non-interactive SSH|Non-interactive SSH]], [[create an AMI]] (do not do step 1, and do not make this AMI public) with a name like 'configured vrpipe', terminate the instance you were using for steps 1-7, then launch a new instance using your new AMI. Note, for the best chance of successfully passing all the tests in step 8 you should use an instance with over 4GB of memory, eg. an m1.large.
+8. Test that VRPipe works with this configuration by running the test suite.    
 `./Build test`  
 Currently there are 2 issues with the suite: the first time you ever run it against a new database it will throw up a big error and then fail on certain tests; to avoid this, just let it get as far as DataSource.t, kill it with ctrl-c and then try again. As part of the whole suite, the Living.t test may fail, but should work when run by itself with `./Build test t/VRPipe/Living.t`. Some tests can be slow, especially if you only have a few cores to run tests on (eg. you're using the local scheduler). However if things seem to get stuck for long periods of time, check the log file in the logging directory you chose in step 4 for errors.
 
 # Build.PL questions
-When you run `perl Build.PL` in step 4 above you will be asked a series of questions. Most of them should be self-explanatory and easy to answer, but this section goes into detail to explain each of them and how best to answer them.
+When you run `perl Build.PL` in step 5 above you will be asked a series of questions. Most of them should be self-explanatory and easy to answer, but this section goes into detail to explain each of them and how best to answer them.
 
 > Passwords you enter will be encrypted; where should your encryption key be stored? (it is up to you to properly secure this file)
 
