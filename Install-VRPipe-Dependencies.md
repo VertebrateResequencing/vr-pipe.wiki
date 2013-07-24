@@ -131,4 +131,7 @@ If you are an academic non-profit (and if you are creating an AMI it will remain
 `tar -xzf R-3.0.1.tar.gz; cd R-3.0.1`  
 `sudo yum install -y gcc-gfortran gcc-c++ readline-devel`  
 `./configure --prefix=$SOFTWAREDIR --enable-R-shlib --with-x=no`  
-`make && make install`  
+`make && make install`
+12. Optionally, install FDT to allow fast data transfers over SSH to and from the machine running VRPipe.  
+`cd $LOCALBIN`  
+`wget http://monalisa.cern.ch/FDT/lib/fdt.jar`
