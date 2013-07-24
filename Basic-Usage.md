@@ -39,7 +39,7 @@ It is possible for each user to manually run this series of commands:
 
 However, using VRPipe in this situation gives you lots of benefits, including making sure that all those commands get run successfully, and automating the process so that an end-user only has to run vrpipe-setup once and then not worry about it.
 
-To enable this you can create some new steps and a pipeline. A step typically corresponds to a single command command line, so you'd do:
+To enable this you can create some new steps and a pipeline. A step typically corresponds to a single command command line, so you'd do:  
 `vrpipe-create_step '$foo $foo_options $foo_input > $foo_output'` (and then interactively answer some questions, giving this step the name 'foo')  
 `vrpipe-create_step '$bar $bar_input -o $bar_png'` (and then interactively answer some questions, giving this step the name 'bar')
 
