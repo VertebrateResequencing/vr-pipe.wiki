@@ -97,3 +97,4 @@ step), so it isn't helpful either. In this case you should use vrpipe-elements, 
 
 When you run vrpipe-setup to define a new setup you are asked a series of questions. While most will be self-explanatory, some need some discussion.
 
+...coming soon...
