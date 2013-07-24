@@ -27,7 +27,7 @@ Assuming you're on an EC2 instance with an unconfigured VRPipe AMI you:
 3. [[Install VRPipe]] (not AWS-specific)
 4. [[Create an AMI]] (not VRPipe-specific) of your running instance with a new name like 'my_single_instance_configured_vrpipe', so that if this one gets terminated you can immediately launch another instance that restores you to the point where you had completed steps 1-4.
 
-Now you can transfer some input data to eg. the home directory on the launched instance and then [[use VRPipe normally|BasicUsage]]. Just be careful to transfer any result files somewhere else before terminating the instance, or your data will be lost.
+Now you can [[transfer some input data|AWS Data Transfer]] to eg. the home directory on the launched instance and then [[use VRPipe normally|BasicUsage]]. Just be careful to transfer any result files somewhere else before terminating the instance, or your data will be lost.
 
 # Multi-Node (Cluster) Installation
 
@@ -38,7 +38,7 @@ VRPipe comes bundled with a script that you can run on an EC2 instance that take
 
 * [[Run the AWS Cluster script]]
 
-This will leave you with VRPipe and SGE running on a new EC2 instance, backed by a Gluster shared filesystem. VRPipe will be using an RDS MySQL server. It will load balance SGE, launching and terminating new EC2 instances (with a new AMI it created of the launching instance) according to demand from jobs submitted to SGE. VRPipe will be ready to use; just transfer input data to the shared filesystem space (eg. /shared/data) and [[use VRPipe normally|BasicUsage]].
+This will leave you with VRPipe and SGE running on a new EC2 instance, backed by a Gluster shared filesystem. VRPipe will be using an RDS MySQL server. It will load balance SGE, launching and terminating new EC2 instances (with a new AMI it created of the launching instance) according to demand from jobs submitted to SGE. VRPipe will be ready to use; just [[transfer input data|AWS Data Transfer]] to the shared filesystem space (eg. /shared/data) and [[use VRPipe normally|BasicUsage]].
 
 ## Manual Set up
 Doing "Automatic Set Up" in the previous section means giving control of your cluster to VRPipe. It will assume any EC2 instance of yours that uses the VRPipe AMI it creates is to be administered by itself. If instead you want to control your cluster of instances yourself (eg. you're using CloudFormation, StarCluster or any other way of managing your own AWS resources), you can just satisfy the special requirements yourself manually, either using your own knowledge or by following the guides in the "Satisfying the Special Requirements" section.
@@ -48,7 +48,7 @@ Having satisfied the special requirements yourself, and starting with an EC2 ins
 1. [[Configure VRPipe]] using your MySQL database details, and the "LSF" or "SGE" scheduler (not AWS-specific)
 2. [[Install VRPipe]] on your shared filesystem (not AWS-specific)
 
-Now you can transfer some input data to your shared filesystem and then [[use VRPipe normally|BasicUsage]].
+Now you can [[transfer some input data|AWS Data Transfer]] to your shared filesystem and then [[use VRPipe normally|BasicUsage]].
 
 ## Satisfying the Special Requirements
 
