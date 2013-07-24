@@ -3,6 +3,7 @@ This guide provides a beginning-to-end overview of using VRPipe.
 When considering the things you need to do to use VRPipe, there are three main roles: the admin, the (step & pipeline) creator, and the end-user. One person might do all 3 roles, as in the case of a single-user environment. But if there are other people in your team who have taken up the admin and creator roles and you know you're just an end-user, you can just concern yourself with the end-user section and skip the others.
 
 The critical steps in using VRPipe are:
+
 1. Have the vrpipe-server running (admin)
 2. (rarely) Create steps and pipelines for brand-new workflows (creator)
 3. Use vrpipe-setup to define what work you want done (end-user)
