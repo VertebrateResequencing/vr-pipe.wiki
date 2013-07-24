@@ -4,7 +4,7 @@ So before you can start using VRPipe for real work you need to transfer some inp
 
 There are many ways to do these transfers, including simple ftp, sftp, scp et al. There are also ways to get things in and out of Amazon's S3 simple storage service. You can use those mechanisms if you know how, as appropriate.
 
-For the situation where you have some files on a local disc and want to upload them to your EC2 instance, we recommend using [FDT](http://monalisa.cern.ch/FDT/), which is essentially a faster scp.
+For the situation where you have some files on a local disc and want to upload them to your EC2 instance and vice versa, we recommend using [FDT](http://monalisa.cern.ch/FDT/), which is essentially a faster scp.
 
 1. Install FDT on the EC2 instance (it is already installed on our public unconfigured VRPipe AMI).
 2. Open up inbound TCP port 54321 in the security group used by your EC2 instance:  
@@ -15,4 +15,9 @@ For the situation where you have some files on a local disc and want to upload t
 
 To transfer over a single file:  
 `java -jar fdt.jar -sshKey <ec2_keypair_name>.pem ./local.data ec2-user@<ec2_public_up_address>:destinationDir`
-java -jar fdt.jar -sshKey ec2_keypair.pem ./foo ec2-user@54.229.102.35:input_data
+
+To transfer over an entire directory and all its contents (recursively), add the -r option:  
+`java -jar fdt.jar -sshKey <ec2_keypair_name>.pem -r ./local_dir ec2-user@<ec2_public_up_address>:destinationDir`
+
+To retrieve a directory from the EC2 instance and save its contents locally, reverse the order:  
+`java -jar fdt.jar -sshKey <ec2_keypair_name>.pem -r ec2-user@<ec2_public_up_address>:resultsDir ./`
