@@ -14,10 +14,11 @@ For the situation where you have some files on a local disc and want to upload t
 `wget http://monalisa.cern.ch/FDT/lib/fdt.jar`
 
 To transfer over a single file:  
-`java -jar fdt.jar -sshKey <ec2_keypair_name>.pem ./local.data ec2-user@<ec2_public_up_address>:destinationDir`
+`java -jar fdt.jar -sshKey <ec2_keypair_name>.pem ./local.data ec2-user@<ec2_public_ip_address>:destinationDir`  
+(destinationDir here is relative to ec2-user's home directory; you can also specify an absolute path)
 
 To transfer over an entire directory and all its contents (recursively), add the -r option:  
-`java -jar fdt.jar -sshKey <ec2_keypair_name>.pem -r ./local_dir ec2-user@<ec2_public_up_address>:destinationDir`
+`java -jar fdt.jar -sshKey <ec2_keypair_name>.pem -r ./local_dir ec2-user@<ec2_public_ip_address>:destinationDir`
 
 To retrieve a directory from the EC2 instance and save its contents locally, reverse the order:  
-`java -jar fdt.jar -sshKey <ec2_keypair_name>.pem -r ec2-user@<ec2_public_up_address>:resultsDir ./`
+`java -jar fdt.jar -sshKey <ec2_keypair_name>.pem -r ec2-user@<ec2_public_ip_address>:resultsDir ./`
