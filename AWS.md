@@ -45,7 +45,7 @@ Doing "Automatic Set Up" in the previous section means giving control of your cl
 
 Having satisfied the special requirements yourself, and starting with an EC2 instance with an unconfigured VRPipe AMI, complete the installation:
 
-1. [[Configure VRPipe]] using your MySQL database details, and the "LSF" or "SGE" scheduler (not AWS-specific)
+1. [[Configure VRPipe]] using your MySQL database details, and the "LSF" or "SGE" scheduler (or the "sge_ec2" scheduler if you followed the "Satisfying the Special Requirements" section)
 2. [[Install VRPipe]] on your shared filesystem (not AWS-specific)
 
 Now you can [[transfer some input data|AWS Data Transfer]] to your shared filesystem and then [[use VRPipe normally|Basic Usage]].
