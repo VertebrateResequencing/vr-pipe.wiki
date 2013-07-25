@@ -54,7 +54,7 @@ Now you can [[transfer some input data|AWS Data Transfer]] to your shared filesy
 
 ### Shared Filesystem
 
-* [[Create up a Gluster shared filesystem|Gluster on EC2]] (not VRPipe-specific)
+* [[Create a Gluster shared filesystem|Gluster on EC2]] (not VRPipe-specific)
 
 ### MySQL
 
