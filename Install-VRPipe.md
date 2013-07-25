@@ -27,3 +27,8 @@ On a given system you have a "production" clone of the VRPipe git repository che
 In a different directory you have another clone of the VRPipe git repository that you can use to run tests. When a new version of VRPipe is pushed, you update this clone with a `git pull` and test that it works (in particular by running any tests for the pipelines that you use or made yourself). Running the test suite with `./Build test` uses the code in this second clone. To use this code for running tests without using the Build script, use commands like `perl -I/path/to/non-production/clone/modules /path/to/non-production/clone/scripts/vrpipe-status`; do _not_ add your non-production clone path to your PERL5LIB or PATH, at least not in your shell login script. Also, do not do anything that would write to your production database: use the `--deployment testing` option for all vrpipe-* cmd-line scripts except for things like vrpipe-status which is read-only. This way you won't affect the running production server as you test new things.
 
 Only once you're happy with the latest code in your second clone would you stop the production server and `git pull` the first clone to upgrade your production code. If you had multiple systems you could easily upgrade them all at once by having a simple shell script that ssh'd to those systems and ran git pull in each production clone directory.
+
+# After Installation
+
+If this is your first time using VRPipe in production with a given database, you need to populate your empty database with VRPipe's schema (create all the tables):  
+`vrpipe-db_deploy`
