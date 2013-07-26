@@ -71,6 +71,5 @@ Having followed the previous 11 steps, you should now have a terminal where you 
 `wget http://download.gluster.org/pub/gluster/glusterfs/LATEST/RHEL/epel-6/x86_64/glusterfs-geo-replication-3.3.1-1.el6.x86_64.rpm`  
 `wget http://download.gluster.org/pub/gluster/glusterfs/LATEST/RHEL/epel-6/x86_64/glusterfs-server-3.3.1-1.el6.x86_64.rpm`  
 `sudo yum install -y *.rpm`  
-`sudo yum install -y xfsprogs fuse fuse-libs`  
-`sudo mkdir /shared; sudo chown ec2-user:ec2-user /shared`
+`sudo yum install -y xfsprogs fuse fuse-libs`
 7. Now that everything you need is installed, go ahead and [[create the AMI|Create an AMI]].
