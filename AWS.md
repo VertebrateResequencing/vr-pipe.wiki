@@ -41,31 +41,16 @@ VRPipe comes bundled with a script that you can run on an EC2 instance that take
 This will leave you with VRPipe and SGE running on a new EC2 instance, backed by a Gluster shared filesystem. VRPipe will be using an RDS MySQL server. It will load balance SGE, launching and terminating new EC2 instances (with a new AMI it created of the launching instance) according to demand from jobs submitted to SGE. VRPipe will be ready to use; just [[transfer input data|AWS Data Transfer]] to the shared filesystem space (eg. /shared/data) and [[use VRPipe normally|Basic Usage]].
 
 ## Manual Set up
-Doing "Automatic Set Up" in the previous section means giving control of your cluster to VRPipe. It will assume any EC2 instance of yours that uses the VRPipe AMI it creates is to be administered by itself. If instead you want to control your cluster of instances yourself (eg. you're using CloudFormation, StarCluster or any other way of managing your own AWS resources), you can just satisfy the special requirements yourself manually, either using your own knowledge or by following the guides in the "Satisfying the Special Requirements" section.
+Doing "Automatic Set Up" in the previous section means giving control of your cluster to VRPipe. It will assume any EC2 instance of yours that uses the VRPipe AMI it creates is to be administered by itself. If instead you want to control your cluster of instances yourself (eg. you're using CloudFormation, StarCluster or any other way of managing your own AWS resources), you can just satisfy the special requirements yourself manually, either using your own knowledge or by following these guides:
 
-Having satisfied the special requirements yourself, and starting with an EC2 instance with an unconfigured VRPipe AMI, complete the installation:
+1. [[Set up RDS]] (not VRPipe-specific)
+2. [[Create a Gluster shared filesystem|Gluster on EC2]] (not VRPipe-specific) (no need to carry out the last 2 steps of the last section, since you can use the instance in the next guide)
+3. [[Alter your SSH configuration|Non-interactive SSH]] (not VRPipe-specific) (continue to use this instance in the next guide)
+4. [[Configure SGE]] (not VRPipe-specific), creating the final AMI with a name like 'unconfigured VRPipe on mounted Gluster with SGE'.
+
+Starting with an EC2 instance running an AMI that satisfies the special requirements (eg. the AMI resulting from step 4 above):
 
 1. [[Configure VRPipe]] using your MySQL database details, and the "LSF" or "SGE" scheduler (or the "sge_ec2" scheduler if you followed the "Satisfying the Special Requirements" section)
-2. [[Install VRPipe]] on your shared filesystem (not AWS-specific)
+2. [[Install VRPipe]] on your shared filesystem (not AWS-specific), naming the final AMI something like 'configured VRPipe with Gluster and SGE'.
 
 Now you can [[transfer some input data|AWS Data Transfer]] to your shared filesystem and then [[use VRPipe normally|Basic Usage]].
-
-## Satisfying the Special Requirements
-
-### Shared Filesystem
-
-* [[Create a Gluster shared filesystem|Gluster on EC2]] (not VRPipe-specific)
-
-### MySQL
-
-* [[Set up RDS]] (not VRPipe-specific)
-
-### Non-interactive SSH
-
-* [[Alter your SSH configuration|Non-interactive SSH]] (not VRPipe-specific)
-
-### Install SGE
-
-1. get SGE...
-2. ...
-
