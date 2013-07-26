@@ -46,28 +46,20 @@ Of note in this section is that we launch instances with manually specified IP a
 
 You're now finished interacting with these instances, but they must be left running for as long as you want access to the data stored on their Gluster volume gv0. If you ever end up terminating one of them, to recover and gain access to the data again, launch a new instance with the same IP as the old one, but don't attach an EBS volume within the launch wizard (which will be the default). Instead launch it and then attach the existing volume that has (some of) your data on it.
 
-# Mount a Gluster Volume
-
-(In the example below, change the 172.31.16.100 IP address to match the address of the 'master' Gluster instance you launched in the previous section)
+# Mount the Gluster Volume
 
 1. Launch an EC2 instance running our public unconfigured VRPipe AMI (or any AMI with VRPipe and glusterfs available).
 2. Mount the Gluster volume:  
 `sudo mkdir /shared`  
 `sudo chown ec2-user:ec2-user /shared`  
-#sudo mount -t glusterfs ip-10-48-99-111:/gv0 /gluster
-`sudo su; nano /etc/fstab`, add the line `<master-internal-hostname>:/gv0 /gluster glusterfs defaults 0 0`, save and `exit`  
-`sudo mount /shared`
+`sudo su; nano /etc/fstab`, add the line `172.31.16.100:/gv0 /shared glusterfs defaults 0 0` (where 172.31.16.100 should be replaced with the address of the 'master' Gluster instance you launched in the previous section), save and `exit`  
+`sudo mount /shared`  
+`sudo chown -R ec2-user:ec2-user /shared`
 
 Now /shared is a shared disk! You can move your files (including software installed to your home directory, which may include VRPipe itself) to the shared disk, and update your environment variables. If you used our unconfigured VRPipe AMI you can do this by:
 
-1. `cd; mv software /shared/`
-cd /gluster/src/vr-pipe/
-cp ~/.bash_profile /gluster/vrpipe/.profile
-# edit PATH and PERL5LIB to be correct in the copy, including export PERL_INLINE_DIRECTORY="$GLUSTER/vrpipe/.Inline"
-# edit the original to just source the new one
-mkdir /gluster/vrpipe/.Inline
-perl Build.PL # and reanswer all path-based questions
-rm -fr ~/keys
-rm -fr ~/.Inline
-2. [[Create an AMI]] of this instance with a new name like 'unconfigured vrpipe on mounted gluster'.
-3. Terminate any existing VRPipe instances and launch a new one with the new AMI. Make sure the availability zone/subnet and security group are the same as for the Gluster instances.
+1. `mv $SOFTWAREDIR /shared/`
+2. `echo 'export SOFTWAREDIR=/shared/software' > /shared/software/.profile`
+3. `source ~/.bash_profile`
+4. [[Create an AMI]] of this instance with a new name like 'unconfigured vrpipe on mounted gluster'.
+5. Terminate any existing VRPipe instances and launch a new one with the new AMI. Make sure the availability zone/subnet and security group are the same as for the Gluster instances.
