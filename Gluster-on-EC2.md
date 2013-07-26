@@ -10,4 +10,48 @@ With Gluster you dedicate some number of cheap instances to serving your filesys
 
 The following guide shows you how to get started with an example 2-instance Gluster volume. It assumes you're using instances running our unconfigured VRPipe AMI, which has Gluster installed (but unconfigured).
 
-1. foo...
+1. Launch a t1.micro instance running with 1GB EBS attached as /dev/sdb set to not delete on termination, in the same security group as your VRPipe instances will be launched.
+2. Install Gluster if it hasn't already been installed (it has been on our public unconfigured VRPipe AMI).
+3. Set the Gluster daemon to start at boot time:  
+`sudo chkconfig glusterd on`  
+`sudo rm /var/lib/glusterd/glusterd.info`  
+4. If the EBS volume is new and unformatted, format it now:  
+`sudo fdisk /dev/sdb` and answer `m`, `n`, `p`, `1`, `enter`, `enter`, `w`  
+`sudo mkfs.xfs -f /dev/sdb1`
+5. Mount the volume:  
+`sudo mkdir -p /mnt/ebs`  
+`sudo chown ec2-user:ec2-user /mnt/ebs`  
+`su; nano /etc/fstab` and add the line `/dev/sdb1 /mnt/ebs xfs rw,user,auto 0 0` and then save the file and `exit` su.  
+`mount /mnt/ebs`
+6. [[Create an AMI]] of this instance with a new name like 'my_gluster_install.
+7. Terminate the original instance and launch 2 new t1.micros running the new AMI; they should end up with their own independent copies of the formatted EBS volume, mounted as /mnt/ebs.
+8. Chose one of the instances and consider it the 'master', and on it probe the other one:
+`sudo gluster peer probe internal-hostname-of-the-other-one`  
+(`sudo gluster peer status` on the other shows it worked)
+9. Create a gluster volume that replicates the data from the master to the other instance (like having raid 1):  
+`sudo gluster volume create gv0 replica 2 <master-internal-hostname>:/mnt/ebs <other-internal-hostname>:/mnt/ebs`  
+`sudo gluster volume start gv0`  
+
+You now have a mountable Gluster volume. Go to a configured and installed VRPipe EC2 instance and mount it:
+
+1. Install glusterfs if it isn't already installed (it is if you based your configured VRPipe AMI on our public unconfigured VRPipe AMI)`
+2. Mount the Gluster volume:  
+`sudo mkdir /shared`  
+`sudo chown ec2-user:ec2-user /shared`  
+#sudo mount -t glusterfs ip-10-48-99-111:/gv0 /gluster
+`su; nano /etc/fstab`, add the line `<master-internal-hostname>:/gv0 /gluster glusterfs defaults 0 0`, save and `exit`  
+`sudo mount /shared`
+
+Now /shared is a shared disk! You can now move your files (including software installed to your home directory, which may include VRPipe itself) to the shared disk, and update your environment variables. If your configured AMI was based on our public unconfigured AMI, you can do this by:
+
+1. `cd; mv software /shared/`
+cd /gluster/src/vr-pipe/
+cp ~/.bash_profile /gluster/vrpipe/.profile
+# edit PATH and PERL5LIB to be correct in the copy, including export PERL_INLINE_DIRECTORY="$GLUSTER/vrpipe/.Inline"
+# edit the original to just source the new one
+mkdir /gluster/vrpipe/.Inline
+perl Build.PL # and reanswer all path-based questions
+rm -fr ~/keys
+rm -fr ~/.Inline
+
+Now that you have a working VRPipe system on Gluster, [[Create an AMI]] of this instance with a new name like 'vrpipe gluster configured'. Terminate any existing VRPipe instances and launch a new one with the new AMI.
