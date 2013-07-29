@@ -2,7 +2,7 @@ Sun Grid Engine was a job scheduler developed by Sun, released with an open sour
 
 Our public unconfigured VRPipe AMI has SGE installed but not configured. This guide shows you how to complete the installation by configuring SGE and starting up the master host so that it will work well with VRPipe. It is assumed that you will use VRPipe's sge_ec2 scheduler, which creates instance-type-specific queues, along with complex attributes, a parallel environment and groups, and also automatically launches and terminates instances to act as execution hosts as demand dictates. For this reason those topics are not discussed in this guide.
 
-You must have a shared filesystem to use SGE. This guide assumes you have one mounted at /shared; alter the example command lines as appropriate if that isn't the case.
+You must have a shared filesystem to use SGE. This guide assumes you have one mounted at /shared; alter the example command lines as appropriate if that isn't the case. It is also assumed that the home directory is _not_ mounted; if yours is mounted alter the command lines below to replace /home/ec2-user/ with some location that is mounted on the local (fast) hard drive or similar.
 
 # Create a Configured SGE AMI
 
