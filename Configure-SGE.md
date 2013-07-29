@@ -58,11 +58,9 @@ Any time you want to start using SGE (this is your first time, or you've previou
 4. Move the cell folder to your shared disc:  
 `mv default /gluster/vrpipe/.sge_default`  
 `mkdir /shared/software/VRPipe/sge/default; sudo ln -s /shared/software/VRPipe/sge/default default`
-5. f
-
-. /opt/sge/default/common/settings.sh
-qconf -as ip-10-36-139-102 [add self as submit host]
-qconf -dq all.q
-qconf -dhgrp @allhosts
-[foreach instance type: qconf -Ahgrp /gluster/vrpipe/.sge_confs/hgrp.m1.xlarge; qconf -Aq /gluster/vrpipe/.sge_confs/q.m1.xlarge]
-qconf -Mc /gluster/vrpipe/.sge_confs/complex_attribs [see below for the contents of that file]
+5. Set self as the one and only submit host:  
+`. /opt/sge/default/common/settings.sh`  
+`qconf -as <hostname>` (where hostname is something like ip-10-36-139-102 and appears in your command prompt)
+6. Delete the unnecessary default queue and host group:  
+`qconf -dq all.q`  
+`qconf -dhgrp @allhosts`
