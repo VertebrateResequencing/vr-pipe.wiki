@@ -31,7 +31,7 @@ Now you can [[transfer some input data|AWS Data Transfer]] to eg. the home direc
 
 # Multi-Node (Cluster) Installation
 
-Before using VRPipe you must satisfy the special requirements listed near the top of this page. If you don't know how to satisfy these requirements and launch and manage your own EC2 cluster (eg. using StarCluster or CloudFormation), follow these 4 guides in order:
+Before using VRPipe on a cluster you must satisfy the special requirements listed near the top of this page. If you don't know how to satisfy these requirements and launch and manage your own EC2 cluster (eg. using StarCluster or CloudFormation), follow these 4 guides in order:
 
 1. [[Set up RDS]] (not VRPipe-specific)
 2. [[Create a Gluster shared filesystem|Gluster on EC2]] (not VRPipe-specific) (no need to carry out the last 2 steps of the last section, since you can use the instance in the next guide)
