@@ -46,3 +46,5 @@ Starting with an EC2 instance running an AMI that satisfies the special requirem
 (Since VRPipe was configured and installed on your shared disc, you don't need to create another AMI)
 
 Now you can [[transfer some input data|AWS Data Transfer]] to your shared filesystem and then [[use VRPipe normally|Basic Usage]].
+
+Note that by default Amazon limits you (and therefore VRPipe) to having a maximum of 20 running instances in each availability zone at any one time. You must fill out a form to [ask for the limit to be raised](http://aws.amazon.com/contact-us/ec2-request/).
