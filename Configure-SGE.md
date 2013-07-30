@@ -56,8 +56,8 @@ Any time you want to start using SGE (this is your first time, or you've previou
 3. Run SGE's automated install script to set this as the master host:  
 `sudo ./inst_sge -m -auto /shared/software/VRPipe/sge/install.conf`  
 4. Move the cell folder to your shared disc:  
-`mv default /gluster/vrpipe/.sge_default`  
-`mkdir /shared/software/VRPipe/sge/default; sudo ln -s /shared/software/VRPipe/sge/default default`
+`mv default /shared/software/VRPipe/sge/default`  
+`sudo ln -s /shared/software/VRPipe/sge/default default`
 5. Set self as the one and only submit host:  
 `. /opt/sge/default/common/settings.sh`  
 `qconf -as <hostname>` (where hostname is something like ip-10-36-139-102 and appears in your command prompt)
