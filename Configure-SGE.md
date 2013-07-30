@@ -40,7 +40,7 @@ Edit /shared/software/VRPipe/sge/install.conf so that the following options are 
 `EXEC_HOST_LIST_RM=""`  
 `REMOVE_RC="true"`  
 2. Arrange that a settings.sh file (which doesn't exist yet) will be sourced when you log in:  
-`echo '. $SGE_ROOT/$SGE_CELL/common/settings.sh' >> ~/.bash_profile`
+`echo '. /shared/software/VRPipe/sge/default/common/settings.sh' >> /shared/software/.profile`
 3. [[Create an AMI]] of this instance with a new name like 'unconfigured vrpipe on mounted gluster with SGE'.
 4. Terminate the instance you were using.
 
