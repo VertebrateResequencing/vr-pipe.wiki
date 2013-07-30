@@ -22,7 +22,6 @@ The script will interactively ask you a series of questions which you should ans
 7. Test that VRPipe works with this configuration by running the test suite.    
 `./Build test`  
 Currently there are 2 issues with the suite: the first time you ever run it against a new database it will throw up a big error and then fail on certain tests; to avoid this, just let it get as far as DataSource.t, kill it with ctrl-c and then try again. As part of the whole suite, the Living.t test may fail, but should work when run by itself with `./Build test --test_files t/VRPipe/Living.t`. Some tests can be slow (~20mins), especially if you only have a few cores to run tests on (eg. you're using the local scheduler). However if things seem to get stuck for long periods of time, check the log file in the logging directory you chose in step 5 for errors.
-8. (skip this step if using the local scheduler) If on Amazon EC2, if you will make further changes to your AMI (eg. if you'll next install VRPipe) before creating a final AMI, deregister the AMI you made in step 7.
 
 # Build.PL questions
 When you run `perl Build.PL` in step 5 above you will be asked a series of questions. Most of them should be self-explanatory and easy to answer, but this section goes into detail to explain each of them and how best to answer them.
