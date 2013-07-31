@@ -40,7 +40,7 @@ Before using VRPipe on a cluster you must satisfy the special requirements liste
 
 Starting with an EC2 instance running an AMI that satisfies the special requirements (eg. the instance you ended up on when you completed step 4 above):
 
-1. [[Configure VRPipe]] using your MySQL database details, and the "LSF" or "SGE" scheduler (or the "sge_ec2" scheduler if you followed the "Satisfying the Special Requirements" section)
+1. [[Configure VRPipe]] using your MySQL database details, and the "LSF" or "SGE" scheduler (or the "sge_ec2" scheduler if you followed guides 1-4 above)
 2. [[Install VRPipe]] on your shared filesystem (not AWS-specific)
 
 (Since VRPipe was configured and installed on your shared disc, you don't need to create another AMI)
