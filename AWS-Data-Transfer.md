@@ -6,7 +6,9 @@ There are many ways to do these transfers, including simple ftp, sftp, scp et al
 
 For the situation where you have some files on a local disc and want to upload them to your EC2 instance and vice versa, we recommend using [FDT](http://monalisa.cern.ch/FDT/), which is essentially a faster scp.
 
-1. Install FDT on the EC2 instance (it is already installed on our public unconfigured VRPipe AMI).
+1. Install FDT on the EC2 instance:  
+`cd` (go to ec2-user's home directory)  
+`wget http://monalisa.cern.ch/FDT/lib/fdt.jar`
 2. Open up inbound TCP port 54321 in the security group used by your EC2 instance:  
 ![enter details and add rule](imgs/guides/aws/ec2_open_port_1.png)  
 ![apply rule changes](imgs/guides/aws/ec2_open_port_2.png)
