@@ -12,7 +12,7 @@ When launching a new EC2 instance you can either use an existing VRPipe AMI (one
 ![click the "Launch Instance" button](imgs/guides/aws/ec2_launch_button.png)
 4. In the wizard that pops up, choose the Classic Wizard and click the Continue button.
 ![choose the Classic Wizard](imgs/guides/aws/ec2_launch_wizard_1.png)
-5. If using our public AMI (recommended to start with), select the "Community AMIs" tab, search for vrpipe, and select it from the list:  
+5. If using our public AMI (recommended), select the "Community AMIs" tab, search for vrpipe, and select it from the list (currently its primary AMI ID is ami-fd849a89 in EU-Ireland, with different IDs for the copies in the other regions: ami-fd849a89 in Asia Pacific-Tokyo, ami-3c4e066e in Asia Pacific-Singapore, ami-f3b220c9 in Asia Pacific-Sydney, ami-3c4e066e in South America-Sao Paulo, ami-6e387d07 in US East-N. Virginia, ami-af7eec9f in US West-Oregon and ami-944c67d1 in US West-N. California):  
 ![find our AMI in the Community tab](imgs/guides/aws/ec2_launch_wizard_2a.png)  
 If using your own AMI, select the "My AMIs" tab and pick it from the list:  
 ![find your AMI in the My AMIs tab](imgs/guides/aws/ec2_launch_wizard_2b.png)  
