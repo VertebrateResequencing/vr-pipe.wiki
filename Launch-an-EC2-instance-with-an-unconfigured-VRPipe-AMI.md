@@ -72,4 +72,7 @@ Having followed the previous 11 steps, you should now have a terminal where you 
 `wget http://download.gluster.org/pub/gluster/glusterfs/LATEST/RHEL/epel-6/x86_64/glusterfs-server-3.3.1-1.el6.x86_64.rpm`  
 `sudo yum install -y *.rpm`  
 `sudo yum install -y xfsprogs fuse fuse-libs`
-7. Now that everything you need is installed, go ahead and [[create the AMI|Create an AMI]].
+7. Optionally, install FDT to allow fast data transfers over SSH to and from the machine running VRPipe.  
+`cd` (go to ec2-user's home directory)  
+`wget http://monalisa.cern.ch/FDT/lib/fdt.jar`
+8. Now that everything you need is installed, go ahead and [[create the AMI|Create an AMI]].
