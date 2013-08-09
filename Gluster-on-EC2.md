@@ -50,7 +50,9 @@ You're now finished interacting with these instances, but they must be left runn
 
 # Mount the Gluster Volume
 
-1. Launch an EC2 instance running our public unconfigured VRPipe AMI (or any AMI with VRPipe and glusterfs available).
+Now that a Gluster volume is available, we'll bring up a new normal VRPipe instance and mount it.
+
+1. Launch an EC2 instance running our public unconfigured VRPipe AMI (or any AMI with VRPipe and glusterfs available; _not_ the my_gluster_install AMI you made in the first section of this guide).
 2. Mount the Gluster volume:  
 `sudo mkdir /shared`  
 `sudo chown ec2-user:ec2-user /shared`  
