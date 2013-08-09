@@ -11,7 +11,7 @@ With Gluster you dedicate some number of cheap instances to serving your filesys
 The following guide shows you how to get started with an example 2-instance Gluster volume that uses simple mirroring of the data for redundancy instead of for speed (like doing raid-1).
 
 # Create a Configured Gluster AMI
-1. Launch a t1.micro instance running our public unconfigured VRPipe AMI (or any AMI and install Gluster on it) with a 1GB EBS volume attached as /dev/sdb set to not delete on termination (the root volume on /dev/sda1 should be deleted on termination). Instead of just 1GB you can choose a larger size as appropriate for your needs.  
+1. Launch a t1.micro instance running our public unconfigured VRPipe AMI (or any AMI and install Gluster on it) with a 2GB EBS volume attached as /dev/sdb set to not delete on termination (the root volume on /dev/sda1 should be deleted on termination). Instead of just 2GB you can choose a larger size as appropriate for your needs (it should be big enough to hold your software and data).  
 ![click edit](imgs/guides/aws/ec2_volume_1.png)  
 ![add a volume on sdb](imgs/guides/aws/ec2_volume_2.png)
 2. SSH to it and set the Gluster daemon to start at boot time, but since we're going to make an AMI of this, delete the UUID file:  
