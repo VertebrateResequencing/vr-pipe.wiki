@@ -20,11 +20,13 @@ The following guide shows you how to get started with an example 2-instance Glus
 3. If the EBS volume is new and unformatted, format it now:  
 `sudo fdisk /dev/sdb` and answer `n`, `p`, `1`, `enter`, `enter`, `w` to create a single full-size primary partition  
 `sudo mkfs.xfs -f /dev/sdb1`
-4. Mount the volume:  
+4. Configure the volume to be mounted at boot time:  
 `sudo mkdir -p /mnt/ebs`  
 `sudo chown ec2-user:ec2-user /mnt/ebs`  
-`sudo su; nano /etc/fstab` and add the line `/dev/sdb1 /mnt/ebs xfs rw,user,auto 0 0` and then save the file and `exit`.  
-`mount /mnt/ebs`
+`sudo su`  
+`echo '/dev/sdb1 /mnt/ebs xfs rw,user,auto 0 0' >> /etc/fstab`  
+`exit`  
+`mount /mnt/ebs` (just to check that it works)
 5. [[Create an AMI]] of this instance with a new name like 'my_gluster_install'.
 6. Terminate the instance.
 
@@ -52,7 +54,9 @@ You're now finished interacting with these instances, but they must be left runn
 2. Mount the Gluster volume:  
 `sudo mkdir /shared`  
 `sudo chown ec2-user:ec2-user /shared`  
-`sudo su; nano /etc/fstab`, add the line `172.31.16.100:/gv0 /shared glusterfs defaults 0 0` (where 172.31.16.100 should be replaced with the address of the 'master' Gluster instance you launched in the previous section), save and `exit`  
+`sudo su`  
+`echo '172.31.16.100:/gv0 /shared glusterfs defaults 0 0' >> /etc/fstab` (where 172.31.16.100 should be replaced with the address of the 'master' Gluster instance you launched in the previous section)  
+`exit`  
 `sudo mount /shared`  
 `sudo chown -R ec2-user:ec2-user /shared`
 
