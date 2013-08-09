@@ -41,8 +41,12 @@ Edit /shared/software/VRPipe/sge/install.conf so that the following options are 
 `REMOVE_RC="true"`  
 2. Arrange that a settings.sh file (which doesn't exist yet) will be sourced when you log in:  
 `echo '. /shared/software/VRPipe/sge/default/common/settings.sh' >> /shared/software/.profile`
-3. [[Create an AMI]] of this instance with a new name like 'unconfigured vrpipe on mounted gluster with SGE'.
-4. Terminate the instance you were using.
+3. Set up your cell directory to point to a location on your shared disc (that will be created later):  
+`cd $SGE_ROOT`  
+`sudo rm default`  
+`sudo ln -s /shared/software/VRPipe/sge/default default`
+4. [[Create an AMI]] of this instance with a new name like 'unconfigured vrpipe on mounted gluster with SGE'.
+5. Terminate the instance you were using.
 
 # Start Up the Master Host
 
