@@ -6,7 +6,7 @@ You must have a shared filesystem to use SGE. This guide assumes you have one mo
 
 # Create a Configured SGE AMI
 
-1. Make an SGE configuration file:
+1. Make an SGE configuration file:  
 `mkdir -p /shared/software/VRPipe/sge; mkdir /home/ec2-user/.sge`  
 `cp $SGE_ROOT/util/install_modules/inst_template.conf /shared/software/VRPipe/sge/install.conf`  
 Edit /shared/software/VRPipe/sge/install.conf so that the following options are set:  
