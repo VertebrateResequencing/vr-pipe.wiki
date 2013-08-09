@@ -39,7 +39,7 @@ Of note in this section is that we launch instances with manually specified IP a
 2. At this point you can delete the original EBS volume you formatted in the previous section:  
 ![pick out the correct volume to delete](imgs/guides/aws/ec2_volumes_delete_1.png)  
 ![delete the volume](imgs/guides/aws/ec2_volumes_delete_2.png)  
-3. Chose one of the instances and consider it the 'master' (in this example, I chose 172.31.16.100), SSH to it and probe the other one to form the network of Gluster instances:
+3. Chose one of the instances and consider it the 'master' (in this example, I chose 172.31.16.100), SSH to it and probe the other one to form the network of Gluster instances:  
 `sudo gluster peer probe 172.31.16.101`  
 (`sudo gluster peer status` on the other shows it worked)
 4. Create a Gluster volume that replicates the data from the master to the other instance:  
