@@ -97,7 +97,7 @@ When VRPipe is up and running, all files created will be owned by the user that 
 
 > When the VRPipe server runs, what user id should it run as?
 
-If vrpipe-server is run by root, it can switch the user that owns the daemonized server process to the user id you specify here. By default the user id is your current user id. If not initially run by root, this option has no effect. `[hit return to accept the default]`
+If vrpipe-server is run by root, it can switch the user that owns the daemonized server process to the user id (id -u username) you specify here. By default the user id is your current user id. If not initially run by root, this option has no effect. `[hit return to accept the default]`
 
 > When the VRPipe server needs to email users, what domain can be used to form valid email addresses with their usernames?
 
