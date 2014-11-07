@@ -70,7 +70,7 @@ This interactively asks you a series of questions that you should answer. Just b
 
 Having run that, you can now just wait to receive an email telling you that it has either finished, or ran into problems.
 
-Before then you can also check up on the status of your setup(s) by running `vrpipe-status`. That command (like all vrpipe-* commands) has a `--help` (or `-h`) option that shows help text and describes other options you may find useful. Always take the time to read about the extra options on vrpipe-* commands. The VRPipe admin should also have given you a URL that you can view in your browser to show you the status of your setups. This is actually faster than using vrpipe-status, so you may like to bookmark that URL and visit it often. Currently the status web page is very minimal and has no buttons for changing options; you can manually append options to the URL instead. Eg. you might like to add `brief=1&incomplete=1&user=myunixusername` onto the end of the status page url to see the status of your own incomplete setups only.
+Before then you can also check up on the status of your setup(s) by running `vrpipe-status`. That command (like all vrpipe-* commands) has a `--help` (or `-h`) option that shows help text and describes other options you may find useful. Always take the time to read about the extra options on vrpipe-* commands. The VRPipe admin should also have given you a URL that you can view in your browser to show you the status of your setups. This is actually faster than using vrpipe-status, so you may like to bookmark that URL and visit it often.
 
 ## Setup Completion
 
