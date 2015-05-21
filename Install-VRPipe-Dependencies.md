@@ -8,10 +8,11 @@ This guide shows you how to install all the dependencies and recommended optiona
 `sudo yum -y install gcc make`
 2. Install the MySQL client and Perl interface if you plan on using that (strongly recommended, as opposed to using SQLite, which may not handle the load from clusters with 100+ nodes).  
 `sudo yum install -y mysql perl-DBD-MySQL`  
-3. Install some libraries that are needed by one or more of the 3rd party software that VRPipe is commonly used with. Also install git to allow downloading, updating and possible development of some software, including VRPipe itself. Finally, also install java 1.7 and ant for 3rd party software that needs it.  
+3. Install Neo4J by following http://yum.neo4j.org, preferably having separate production and testing Neo4J servers running on some dedicated machine, configured to allow non-localhost access and with unique ports.
+4. Install some libraries that are needed by one or more of the 3rd party software that VRPipe is commonly used with. Also install git to allow downloading, updating and possible development of some software, including VRPipe itself. Finally, also install java 1.7 and ant for 3rd party software that needs it.  
 `sudo yum install -y zlib-devel libxslt-devel ncurses ncurses-devel git java-1.7.0-openjdk java-1.7.0-openjdk-devel ant`  
 `sudo /usr/sbin/alternatives --config java` (and enter the number corresponding to 1.7)
-4. Install cpan so that VRPipe can later get its own CPAN dependencies. Also use cpan to update itself and install widely-used essential CPAN modules. Note that some modules ask a question during their installation process, so you will have to monitor the procedure and occasionally hit return to accept the default answer.
+5. Install cpan so that VRPipe can later get its own CPAN dependencies. Also use cpan to update itself and install widely-used essential CPAN modules. Note that some modules ask a question during their installation process, so you will have to monitor the procedure and occasionally hit return to accept the default answer.
 `sudo yum install -y perl-CPAN`  
 `sudo cpan`  
 Reply yes to the question about auto-configuration, then:  
@@ -26,9 +27,9 @@ If it reported that some of the modules failed to install, just try again (they 
 `sudo cpan`  
 `cpan> install Bundle::CPAN`  
 `cpan> q`
-5. Install the more problematic CPAN modules that VRPipe requires using your OS package management system.  
+6. Install the more problematic CPAN modules that VRPipe requires using your OS package management system.  
 `sudo yum install -y perl-XML-LibXSLT perl-Devel-Cover perl-XML-Parser`
-6. Create an area you can download and install software that isn't in your OS's package management system. Add this location to environment variables for ease of use. If you're creating an Amazon AMI you can arrange the shell login script such that the software directory can be moved to a shared filesystem where another shell login script will be sourced, allowing changes to software and environment variables without having to alter the AMI. (If you're not making an Amazon AMI, alter the suggested shell login script changes to taste; however the software area **must** be on a shared filesystem that is visible to all nodes in your cluster.)  
+7. Create an area you can download and install software that isn't in your OS's package management system. Add this location to environment variables for ease of use. If you're creating an Amazon AMI you can arrange the shell login script such that the software directory can be moved to a shared filesystem where another shell login script will be sourced, allowing changes to software and environment variables without having to alter the AMI. (If you're not making an Amazon AMI, alter the suggested shell login script changes to taste; however the software area **must** be on a shared filesystem that is visible to all nodes in your cluster.)  
 `cd; mkdir software; cd software`  
 `echo "if [ -f /shared/software/.profile ]; then . /shared/software/.profile; fi" >> ~/.bash_profile`  
 `perl -MCwd -e 'print q[if [ -z "$SOFTWAREDIR" ]; then export SOFTWAREDIR=], cwd, "; fi\n";' >> ~/.bash_profile`  
@@ -38,7 +39,7 @@ If it reported that some of the modules failed to install, just try again (they 
 `mkdir src; echo export SRCDIR=\$SOFTWAREDIR/src >> ~/.bash_profile`  
 `mkdir -p lib/perl5; echo export PERL5LIB=\$SOFTWAREDIR/lib/perl5 >> ~/.bash_profile`  
 `source ~/.bash_profile`
-7. Install Redis, a requirement of VRPipe. For VRPipe's purposes, Redis does not need to be configured in any way or made to run at boot time; it only needs to be placed in the PATH.  
+8. Install Redis, a requirement of VRPipe. For VRPipe's purposes, Redis does not need to be configured in any way or made to run at boot time; it only needs to be placed in the PATH.  
 `cd $SRCDIR; wget http://redis.googlecode.com/files/redis-2.6.14.tar.gz`  
 `tar -xzf redis-2.6.14.tar.gz`  
 `cd redis-2.6.14`  
@@ -47,7 +48,7 @@ If it reported that some of the modules failed to install, just try again (they 
 The number of connections you can make to the redis server is determined by the number of file descriptors allowed, so increase this in the OS:  
 `sudo perl -e 'open($fh, ">>", "/etc/security/limits.conf"); print $fh qq[* hard nofile 131072\n* soft nofile 131072\n]'`  
 (to confirm this worked, log out and back in an back in again and run `ulimit -n`, which should print 131072)
-8. Use git to download the latest version of VRPipe, and make sure it is the stable version. Then install its CPAN dependencies (as with the previous CPAN module installations, you will have to monitor it for questions to answer, and on failure first just try installing again). Don't actually configure or install VRPipe though.  
+9. Use git to download the latest version of VRPipe, and make sure it is the stable version. Then install its CPAN dependencies (as with the previous CPAN module installations, you will have to monitor it for questions to answer, and on failure first just try installing again). Don't actually configure or install VRPipe though.  
 `cd $SRCDIR; git clone git://github.com/VertebrateResequencing/vr-pipe.git; cd vr-pipe;`  
 `git checkout master`  
 Repeat `perl Build.PL` and `sudo ./Build installdeps` until the former no longer suggests you run the latter and instead asks a configuration question; you can ctrl-c to quit Build.PL at that point without answering any questions. Some of the CPAN modules may not install even on repeated retries, in which case follow the advice in the README file on how to install the problematic ones. For example:  
@@ -61,18 +62,18 @@ Carry out some additional recommended setup for VRPipe:
 `mkdir ~/.Inline; echo export PERL_INLINE_DIRECTORY=\$HOME/.Inline >> ~/.bash_profile`  
 For use with the ec2 or sge_ec2 schedulers, VRPipe has an unadvertised dependency of VM::EC2, so install that manually:  
 `sudo cpan VM::EC2`
-9. Now that all the basic CPAN dependencies have been installed as root, set up local::lib to make it easy to subsequently install CPAN modules to $SOFTWAREDIR without root privileges. Also install cpan minus to make life even easier.  
+10. Now that all the basic CPAN dependencies have been installed as root, set up local::lib to make it easy to subsequently install CPAN modules to $SOFTWAREDIR without root privileges. Also install cpan minus to make life even easier.  
 `sudo cpan local::lib`  
 `echo export PERL_LOCAL_LIB_ROOT=\$SOFTWAREDIR >> ~/.bash_profile`  
 `echo export PERL_MB_OPT=\"--install_base \$SOFTWAREDIR\" >> ~/.bash_profile`  
 `echo export PERL_MM_OPT=\"INSTALL_BASE=\$SOFTWAREDIR\" >> ~/.bash_profile`  
 `source ~/.bash_profile`  
 `curl -L http://cpanmin.us | perl - App::cpanminus`
-10. Optionally, install gitflow, which may come in handy should you decide to do any development.  
+11. Optionally, install gitflow, which may come in handy should you decide to do any development.  
 `cd $SRCDIR`  
 `wget --no-check-certificate -q -O - https://raw.github.com/nvie/gitflow/develop/contrib/gitflow-installer.sh | sudo bash`  
 `sudo chown -R ec2-user:ec2-user gitflow`
-11. Optionally, install whatever 3rd-party software you're most likely to use in your VRPipe pipelines, eg. some of the bioinformatics software we used for the 1000 genomes project and similar sequencing projects. When the version of software used in a pipeline could matter, it is installed with the version number in the executable name, with a symlink pointing to the latest version for convenience outside of VRPipe.  
+12. Optionally, install whatever 3rd-party software you're most likely to use in your VRPipe pipelines, eg. some of the bioinformatics software we used for the 1000 genomes project and similar sequencing projects. When the version of software used in a pipeline could matter, it is installed with the version number in the executable name, with a symlink pointing to the latest version for convenience outside of VRPipe.  
 **fastqcheck**:  
 `cd $SRCDIR`  
 `git clone git://github.com/VertebrateResequencing/fastqcheck.git; cd fastqcheck`  
